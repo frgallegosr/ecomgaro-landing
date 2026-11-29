@@ -4,6 +4,7 @@ acento: embudo de ventas
 metaTitle: Embudo de Ventas para Ecommerce: Guía Paso a Paso
 metaDescription: Aprende a construir un embudo de ventas para tu tienda online: de la primera visita a la compra repetida. Guía práctica paso a paso.
 fecha: 2026-11-29
+portadaAlt: Ilustración 3D de un embudo de ventas: entran bolsas de compra por arriba y sale un paquete
 ---
 
 La mayoría de tiendas online no tienen un problema de tráfico. Tienen un problema de embudo.

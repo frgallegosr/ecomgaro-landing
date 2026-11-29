@@ -188,7 +188,7 @@ function paginaArticulo(a) {
     : esc(a.titulo);
 
   const portada = a.portada
-    ? `<figure class="post-cover"><img src="${a.portada}" alt="${attr(a.portadaAlt || a.titulo)}" width="1600" height="900" fetchpriority="high" /></figure>`
+    ? `<figure class="post-cover"><img src="${a.portada}" alt="${attr(a.portadaAlt || a.titulo)}" width="1200" height="630" fetchpriority="high" /></figure>`
     : `<!-- Hueco de la portada: guarda la imagen como blog/img/${a.slug}.jpg y ejecuta node scripts/blog.mjs -->
       <div class="post-cover" aria-hidden="true"></div>`;
 
@@ -243,7 +243,7 @@ ${a.html}
 
 function paginaListado(articulos) {
   const tarjetas = articulos.map((a) => `        <a class="work-card post-card" href="/blog/${a.slug}/">
-          <div class="work-media">${a.portada ? `<img src="${a.portada}" alt="${attr(a.portadaAlt || a.titulo)}" width="1600" height="900" loading="lazy" />` : ''}</div>
+          <div class="work-media">${a.portada ? `<img src="${a.portada}" alt="${attr(a.portadaAlt || a.titulo)}" width="1200" height="630" loading="lazy" />` : ''}</div>
           <div class="work-body">
             <span class="work-kicker"><time datetime="${a.fecha}">${fechaLarga(a.fecha)}</time></span>
             <h2>${esc(a.titulo)}</h2>

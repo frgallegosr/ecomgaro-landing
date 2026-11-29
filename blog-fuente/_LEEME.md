@@ -17,7 +17,7 @@ El repositorio es público: no guardes aquí nada que no quieras que se vea.
 
 3. Texto debajo: `##` y `###` para subtítulos, `-` o `1.` para listas, `[texto](/servicios/)` para enlaces, `**negrita**`, `*cursiva*`. Cada bloque separado por una línea en blanco. No uses `#`: el H1 es el título.
 4. Incluye 1 o 2 enlaces a `/servicios/` o `/contacto/`.
-5. Portada: guarda la imagen como `blog/img/mi-url-permanente.jpg` (o `.webp`, `.png`), apaisada 16:9, por ejemplo 1600×900. Sin imagen queda un hueco azul marino.
+5. Portada: guarda la imagen como `blog/img/mi-url-permanente.jpg` (o `.webp`, `.png`), de 1200×630 (la misma sirve de vista previa al compartir el enlace). Sin imagen queda un hueco azul marino.
 6. Genera: `node scripts/blog.mjs`. Crea las páginas y actualiza el listado, `sitemap.xml` y `llms.txt`.
 7. Revisa en la vista previa y haz commit. Publicar sigue siendo un paso aparte.
 

@@ -1111,7 +1111,7 @@ a.aside-card:hover .arrow { transform: translateX(4px); color: var(--ink); }
 
 /* Portada: sin imagen queda el hueco navy con la misma luz que las bandas. */
 .post-cover, .post-card .work-media {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 1200 / 630;
   background: radial-gradient(60% 90% at 88% -10%, rgba(23, 162, 184, 0.22), rgba(23, 162, 184, 0) 70%), var(--navy);
 }
 .post-cover { overflow: hidden; border-radius: var(--r-lg); margin-bottom: clamp(36px, 5vw, 56px); }
