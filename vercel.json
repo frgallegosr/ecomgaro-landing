@@ -32,13 +32,23 @@
       "permanent": true
     },
     {
-      "source": "/:pagina(servicios|trabajos|sobre-mi|contacto|salud-bienestar)",
+      "source": "/:pagina(servicios|trabajos|sobre-mi|contacto|salud-bienestar|blog)",
       "destination": "/:pagina/",
       "permanent": true
     },
     {
-      "source": "/:pagina(servicios|trabajos|sobre-mi|contacto|salud-bienestar)/index.html",
+      "source": "/:pagina(servicios|trabajos|sobre-mi|contacto|salud-bienestar|blog)/index.html",
       "destination": "/:pagina/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug([a-z0-9-]+)",
+      "destination": "/blog/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug([a-z0-9-]+)/index.html",
+      "destination": "/blog/:slug/",
       "permanent": true
     },
     {

@@ -1101,6 +1101,33 @@ a.aside-card:hover .arrow { transform: translateX(4px); color: var(--ink); }
 .faq .answer { padding: 0 60px 26px 0; color: var(--ink-2); max-width: 66ch; }
 @media (max-width: 640px) { .faq .answer { padding-right: 0; } }
 
+/* ---------- Blog ----------
+   El listado reutiliza .work-grid / .work-card; el artículo, .page-hero y .prose.
+   Las páginas las genera scripts/blog.mjs. */
+.post-column { max-width: calc(720px + 2 * var(--gutter)); }
+.page-hero.post-hero h1 { font-size: clamp(2.125rem, 2.4vw + 1.25rem, 3.25rem); line-height: 1.06; max-width: 22ch; }
+.post-meta { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14.5px; color: var(--on-navy-3); }
+.post-meta a { color: var(--on-navy); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Portada: sin imagen queda el hueco navy con la misma luz que las bandas. */
+.post-cover, .post-card .work-media {
+  aspect-ratio: 16 / 9;
+  background: radial-gradient(60% 90% at 88% -10%, rgba(23, 162, 184, 0.22), rgba(23, 162, 184, 0) 70%), var(--navy);
+}
+.post-cover { overflow: hidden; border-radius: var(--r-lg); margin-bottom: clamp(36px, 5vw, 56px); }
+.post-cover img { width: 100%; height: 100%; object-fit: cover; }
+
+.post-body { max-width: none; }
+.post-body h2, .post-body h3 { color: var(--ink); letter-spacing: -0.03em; line-height: 1.2; margin-top: 0.8em; }
+.post-body h2 { font-size: clamp(1.5rem, 1vw + 1.2rem, 1.875rem); }
+.post-body h3 { font-size: 1.25rem; }
+.post-body ul, .post-body ol { display: grid; gap: 0.55em; padding-left: 1.25em; }
+.post-body ul { list-style: disc; }
+.post-body ol { list-style: decimal; }
+.post-body li::marker { color: var(--teal-deep); }
+
+.post-card h2 { font-size: 1.375rem; letter-spacing: -0.025em; line-height: 1.2; margin: 10px 0 8px; }
+
 /* ---------- Pie ---------- */
 .site-footer { background: var(--navy-deep); color: var(--on-navy); padding: clamp(56px, 7vw, 88px) 0 28px; border-top: 1px solid var(--line-navy); }
 .foot-grid { display: grid; gap: 40px 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }

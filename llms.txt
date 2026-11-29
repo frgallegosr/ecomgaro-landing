@@ -14,6 +14,10 @@ Formación: Máster en eCommerce y Marketing Digital (IEBS) y certificación Eco
 - [Contacto](https://frangallegosr.com/contacto/): formulario, WhatsApp y llamada de 30 minutos.
 - [Marcas de salud y bienestar](https://frangallegosr.com/salud-bienestar/): sistema GroWell (captar, convertir, crecer) y calendario para reservar la llamada.
 
+## Blog
+- [Blog](https://frangallegosr.com/blog/): guías prácticas para tiendas online.
+- [Cómo crear un embudo de ventas para tu tienda online (paso a paso)](https://frangallegosr.com/blog/embudo-de-ventas-ecommerce/): Aprende a construir un embudo de ventas para tu tienda online: de la primera visita a la compra repetida. Guía práctica paso a paso.
+
 ## Servicios
 - Marketing digital: anuncios en Meta Ads y Google Ads, embudos y páginas de aterrizaje, email marketing y medición.
 - Webs y landings: diseño, textos y desarrollo, con preparación para Google y para los buscadores de IA.

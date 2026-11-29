@@ -12,6 +12,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FUENTE = 'index.html';
@@ -69,4 +70,11 @@ if (fallos) {
   console.error(`\n${fallos} bloque(s) sin sincronizar. Ejecuta: node scripts/compartidos.mjs --sync`);
   process.exit(1);
 }
-console.log('\nBloques compartidos: todo coincide.');
+console.log('\nBloques compartidos: todo coincide.\n');
+
+// El blog se genera a partir de estos mismos bloques: con --sync se regenera, sin él se comprueba.
+try {
+  execFileSync(process.execPath, [join(raiz, 'scripts', 'blog.mjs'), ...(sync ? [] : ['--check'])], { stdio: 'inherit' });
+} catch {
+  process.exit(1);
+}
