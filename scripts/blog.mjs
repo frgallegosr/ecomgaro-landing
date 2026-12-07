@@ -49,7 +49,9 @@ function aHtml(cuerpo, archivo) {
   for (const bloque of cuerpo.split(/\n{2,}/).map((b) => b.trim()).filter(Boolean)) {
     const lineas = bloque.split('\n');
     const titulo = lineas.length === 1 && bloque.match(/^(#{2,3}) (.+)$/);
-    if (titulo) {
+    if (bloque === '---') {
+      salida.push('<hr />');
+    } else if (titulo) {
       const n = titulo[1].length;
       salida.push(`<h${n}>${enLinea(titulo[2])}</h${n}>`);
     } else if (lineas.every((l) => l.startsWith('- '))) {

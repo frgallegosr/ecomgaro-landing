@@ -1125,6 +1125,7 @@ a.aside-card:hover .arrow { transform: translateX(4px); color: var(--ink); }
 .post-body ul { list-style: disc; }
 .post-body ol { list-style: decimal; }
 .post-body li::marker { color: var(--teal-deep); }
+.post-body hr { border: 0; border-top: 1px solid var(--line); margin-block: 0.6em; }
 
 .post-card h2 { font-size: 1.375rem; letter-spacing: -0.025em; line-height: 1.2; margin: 10px 0 8px; }
 
