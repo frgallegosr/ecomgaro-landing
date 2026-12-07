@@ -21,10 +21,10 @@ const AUTOR = { '@type': 'Person', '@id': `${WEB}/#fran`, name: 'Fran Gallegos',
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
 const LISTADO = {
-  metaTitle: 'Blog de ecommerce | Fran Gallegos',
-  metaDescription: 'Guías prácticas para tiendas online: cómo atraer visitas, convertirlas en clientes y conseguir que vuelvan a comprar. Por Fran Gallegos.',
-  h1: 'Blog para tiendas <em class="accent">online</em>.',
-  entradilla: 'Guías prácticas para atraer visitas, convertirlas en clientes y conseguir que vuelvan.'
+  metaTitle: 'Blog de marketing para negocios online | Fran Gallegos',
+  metaDescription: 'Guías prácticas de marketing, ventas, web y automatización para aprender a hacer crecer cualquier negocio online. Por Fran Gallegos.',
+  h1: 'Blog para negocios <em class="accent">online</em>.',
+  entradilla: 'Guías prácticas de marketing, ventas, web y automatización para aprender a hacer crecer tu negocio.'
 };
 
 const errores = [];
@@ -313,7 +313,7 @@ function llms(articulos) {
   const base = leer('llms.txt').replace(/## Blog\n[\s\S]*?\n\n(?=## )/, '');
   if (!base.includes('## Servicios')) throw new Error('llms.txt: falta el apartado "## Servicios"');
   const seccion = ['## Blog',
-    `- [Blog](${BLOG_URL}): guías prácticas para tiendas online.`,
+    `- [Blog](${BLOG_URL}): guías prácticas de marketing, ventas, web y automatización para negocios online.`,
     ...articulos.map((a) => `- [${a.titulo}](${a.url}): ${a.metaDescription}`)
   ].join('\n');
   return base.replace('## Servicios', () => `${seccion}\n\n## Servicios`);
