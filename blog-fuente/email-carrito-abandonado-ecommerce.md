@@ -110,7 +110,3 @@ No hace falta montarlo todo de golpe:
 4. Deja el Email 3 para el final y decide si incluye incentivo.
 
 Si ya tienes una tienda en marcha y quieres que revisemos juntos qué parte de tus abandonos se puede recuperar, **[agenda tu llamada gratuita de 30 minutos](/servicios/)** y lo vemos con tus datos reales. Y si aún estás ordenando el resto del recorrido de compra, te recomiendo leer antes [cómo crear un embudo de ventas para tu tienda online](/blog/embudo-de-ventas-ecommerce/).
-
----
-
-**Sobre el autor:** Fran Gallegos es Growth Partner de ecommerce. Ayuda a tiendas online a crecer con embudos, email marketing, landing pages y automatización con IA. Más en frangallegosr.com.
