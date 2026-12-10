@@ -33,6 +33,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,400&family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/site.css" />
 <script>document.documentElement.className += " js";</script>
+<link rel="preload" href="/tienda/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/tienda/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/tienda/tienda.css?v=2" />
 
 <script type="application/ld+json">
 {
@@ -95,37 +98,33 @@
 }
 </script>
 </head>
-<body>
+<body class="tienda">
 <a class="skip-link" href="#main">Saltar al contenido</a>
 
-<header class="site-header">
-  <div class="container nav">
-    <a class="nav-logo" href="/" aria-label="Fran Gallegos, inicio">Fran Gallegos</a>
-    <nav class="nav-links" id="navLinks" aria-label="Principal">
-      <a href="/servicios/">Servicios</a>
-      <a href="/trabajos/">Trabajos</a>
-      <a href="/sobre-mi/">Sobre mí</a>
-      <a href="/contacto/">Contacto</a>
-    </nav>
-    <a class="btn btn--neon btn--sm" href="/contacto/" data-cta="menu">Hablemos</a>
-    <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span></button>
-  </div>
+<header class="rotulo" aria-label="Fran Gallegos">
+  <a class="rotulo-nombre" href="/">Fran Gallegos</a>
+  <nav class="rotulo-nav" aria-label="Principal">
+    <a href="/servicios/">Servicios</a>
+    <a href="/trabajos/">Trabajos</a>
+    <a href="/sobre-mi/">Sobre mí</a>
+    <a class="rotulo-cta" href="/contacto/#entra" data-cta="menu">Hablemos</a>
+  </nav>
 </header>
 
 <main id="main">
 
   <article>
-    <header class="page-hero post-hero on-navy">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="container post-column">
-        <a class="eyebrow" href="/blog/">Blog</a>
-        <h1>Emails de <em class="accent">carrito abandonado</em>: cómo recuperar ventas en tu tienda online</h1>
+    <header class="frente">
+      <div class="persiana-lamas" aria-hidden="true"></div>
+      <div class="ancho columna frente-in">
+        <a class="volver" href="/blog/">Blog</a>
+        <h1 class="pintado pintado--post">Emails de <span class="pintado-verde">carrito abandonado</span>: cómo recuperar ventas en tu tienda online</h1>
         <p class="post-meta"><span>Por <a href="/sobre-mi/" rel="author">Fran Gallegos</a></span><time datetime="2026-12-07">7 de diciembre de 2026</time></p>
       </div>
     </header>
 
-    <div class="section section--tight">
-      <div class="container post-column">
+    <div class="lectura">
+      <div class="ancho columna">
       <figure class="post-cover"><img src="/blog/img/email-carrito-abandonado-ecommerce.jpg" alt="Ilustración 3D de tres emails encadenados que devuelven la atención a un carrito de compra" width="1200" height="630" fetchpriority="high" /></figure>
         <div class="prose post-body">
 <p>Un cliente llega a tu tienda, elige un producto, lo añade al carrito... y se va. Le pasa a casi todas las tiendas online. La buena noticia es que esa persona ya mostró una intención de compra clara, y por eso una secuencia de emails de carrito abandonado es de las automatizaciones más rentables que puedes montar.</p>
@@ -265,5 +264,6 @@
 </footer>
 
 <script src="/site.js" defer></script>
+<script src="/tienda/tienda.js?v=1" defer></script>
 </body>
 </html>

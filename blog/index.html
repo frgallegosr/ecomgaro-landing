@@ -33,6 +33,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,400&family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/site.css" />
 <script>document.documentElement.className += " js";</script>
+<link rel="preload" href="/tienda/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/tienda/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/tienda/tienda.css?v=2" />
 
 <script type="application/ld+json">
 {
@@ -101,60 +104,49 @@
 }
 </script>
 </head>
-<body>
+<body class="tienda">
 <a class="skip-link" href="#main">Saltar al contenido</a>
 
-<header class="site-header">
-  <div class="container nav">
-    <a class="nav-logo" href="/" aria-label="Fran Gallegos, inicio">Fran Gallegos</a>
-    <nav class="nav-links" id="navLinks" aria-label="Principal">
-      <a href="/servicios/">Servicios</a>
-      <a href="/trabajos/">Trabajos</a>
-      <a href="/sobre-mi/">Sobre mí</a>
-      <a href="/contacto/">Contacto</a>
-    </nav>
-    <a class="btn btn--neon btn--sm" href="/contacto/" data-cta="menu">Hablemos</a>
-    <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span></button>
-  </div>
+<header class="rotulo" aria-label="Fran Gallegos">
+  <a class="rotulo-nombre" href="/">Fran Gallegos</a>
+  <nav class="rotulo-nav" aria-label="Principal">
+    <a href="/servicios/">Servicios</a>
+    <a href="/trabajos/">Trabajos</a>
+    <a href="/sobre-mi/">Sobre mí</a>
+    <a class="rotulo-cta" href="/contacto/#entra" data-cta="menu">Hablemos</a>
+  </nav>
 </header>
 
 <main id="main">
 
-  <section class="page-hero on-navy">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="container">
-      <p class="eyebrow">Blog</p>
-      <h1>Blog para negocios <em class="accent">online</em>.</h1>
-      <p class="lead">Guías prácticas de marketing, ventas, web y automatización para aprender a hacer crecer tu negocio.</p>
+  <section class="frente" aria-labelledby="titular">
+    <div class="persiana-lamas" aria-hidden="true"></div>
+    <div class="ancho frente-in">
+      <h1 id="titular" class="pintado pintado--blog">Blog para negocios <span class="pintado-verde">online</span>.</h1>
+      <p>Guías prácticas de marketing, ventas, web y automatización para aprender a hacer crecer tu negocio.</p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="work-grid">
-        <a class="work-card post-card" href="/blog/email-carrito-abandonado-ecommerce/">
-          <div class="work-media"><img src="/blog/img/email-carrito-abandonado-ecommerce.jpg" alt="Ilustración 3D de tres emails encadenados que devuelven la atención a un carrito de compra" width="1200" height="630" loading="lazy" /></div>
-          <div class="work-body">
-            <span class="work-kicker"><time datetime="2026-12-07">7 de diciembre de 2026</time></span>
-            <h2>Emails de carrito abandonado: cómo recuperar ventas en tu tienda online</h2>
-            <p>Aprende a crear una secuencia de emails de carrito abandonado que recupere ventas en tu tienda online: cuándo enviar, qué escribir y qué evitar.</p>
-            <span class="link-arrow">Leer artículo
-              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </span>
-          </div>
-        </a>
-        <a class="work-card post-card" href="/blog/embudo-de-ventas-ecommerce/">
-          <div class="work-media"><img src="/blog/img/embudo-de-ventas-ecommerce.png" alt="Ilustración 3D de un embudo de ventas: entran bolsas de compra por arriba y sale un paquete" width="1200" height="630" loading="lazy" /></div>
-          <div class="work-body">
-            <span class="work-kicker"><time datetime="2026-11-29">29 de noviembre de 2026</time></span>
-            <h2>Cómo crear un embudo de ventas para tu tienda online (paso a paso)</h2>
-            <p>Aprende a construir un embudo de ventas para tu tienda online: de la primera visita a la compra repetida. Guía práctica paso a paso.</p>
-            <span class="link-arrow">Leer artículo
-              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </span>
-          </div>
-        </a>
+  <section class="calle">
+    <div class="ancho">
+    <article class="local local--post">
+      <a class="local-luna" href="/blog/email-carrito-abandonado-ecommerce/" tabindex="-1" aria-hidden="true"><img src="/blog/img/email-carrito-abandonado-ecommerce.jpg" alt="" width="1200" height="630" loading="lazy" /></a>
+      <div class="ficha">
+        <p class="fecha"><time datetime="2026-12-07">7 de diciembre de 2026</time></p>
+        <h2><a href="/blog/email-carrito-abandonado-ecommerce/">Emails de carrito abandonado: cómo recuperar ventas en tu tienda online</a></h2>
+        <p>Aprende a crear una secuencia de emails de carrito abandonado que recupere ventas en tu tienda online: cuándo enviar, qué escribir y qué evitar.</p>
+        <a class="vinilo-link" href="/blog/email-carrito-abandonado-ecommerce/">Leer artículo</a>
       </div>
+    </article>
+    <article class="local local--post">
+      <a class="local-luna" href="/blog/embudo-de-ventas-ecommerce/" tabindex="-1" aria-hidden="true"><img src="/blog/img/embudo-de-ventas-ecommerce.png" alt="" width="1200" height="630" loading="lazy" /></a>
+      <div class="ficha">
+        <p class="fecha"><time datetime="2026-11-29">29 de noviembre de 2026</time></p>
+        <h2><a href="/blog/embudo-de-ventas-ecommerce/">Cómo crear un embudo de ventas para tu tienda online (paso a paso)</a></h2>
+        <p>Aprende a construir un embudo de ventas para tu tienda online: de la primera visita a la compra repetida. Guía práctica paso a paso.</p>
+        <a class="vinilo-link" href="/blog/embudo-de-ventas-ecommerce/">Leer artículo</a>
+      </div>
+    </article>
     </div>
   </section>
 
@@ -205,5 +197,6 @@
 </footer>
 
 <script src="/site.js" defer></script>
+<script src="/tienda/tienda.js?v=1" defer></script>
 </body>
 </html>

@@ -149,7 +149,7 @@ ${metasExtra}${head}
 ${jsonld}
 </script>
 </head>
-<body>
+<body class="tienda">
 <a class="skip-link" href="#main">Saltar al contenido</a>
 
 ${bloque('NAV')}
@@ -163,12 +163,12 @@ ${principal}
 ${bloque('PIE')}
 
 <script src="/site.js" defer></script>
+<script src="/tienda/tienda.js?v=1" defer></script>
 </body>
 </html>
 `;
 }
 
-const fondoPortada = `<div class="hero-bg" aria-hidden="true"></div>`;
 const migas = (...pasos) => ({
   '@type': 'BreadcrumbList',
   itemListElement: [['Inicio', `${WEB}/`], ...pasos].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item }))
@@ -186,7 +186,7 @@ function paginaArticulo(a) {
   }
 
   const titulo = a.acento
-    ? esc(a.titulo).replace(esc(a.acento), () => `<em class="accent">${esc(a.acento)}</em>`)
+    ? esc(a.titulo).replace(esc(a.acento), () => `<span class="pintado-verde">${esc(a.acento)}</span>`)
     : esc(a.titulo);
 
   const portada = a.portada
@@ -222,17 +222,17 @@ function paginaArticulo(a) {
       migas(['Blog', BLOG_URL], [a.titulo, a.url])
     ],
     principal: `  <article>
-    <header class="page-hero post-hero on-navy">
-      ${fondoPortada}
-      <div class="container post-column">
-        <a class="eyebrow" href="/blog/">Blog</a>
-        <h1>${titulo}</h1>
+    <header class="frente">
+      <div class="persiana-lamas" aria-hidden="true"></div>
+      <div class="ancho columna frente-in">
+        <a class="volver" href="/blog/">Blog</a>
+        <h1 class="pintado pintado--post">${titulo}</h1>
         <p class="post-meta"><span>Por <a href="/sobre-mi/" rel="author">Fran Gallegos</a></span><time datetime="${a.fecha}">${fechaLarga(a.fecha)}</time></p>
       </div>
     </header>
 
-    <div class="section section--tight">
-      <div class="container post-column">
+    <div class="lectura">
+      <div class="ancho columna">
       ${portada}
         <div class="prose post-body">
 ${a.html}
@@ -244,17 +244,15 @@ ${a.html}
 }
 
 function paginaListado(articulos) {
-  const tarjetas = articulos.map((a) => `        <a class="work-card post-card" href="/blog/${a.slug}/">
-          <div class="work-media">${a.portada ? `<img src="${a.portada}" alt="${attr(a.portadaAlt || a.titulo)}" width="1200" height="630" loading="lazy" />` : ''}</div>
-          <div class="work-body">
-            <span class="work-kicker"><time datetime="${a.fecha}">${fechaLarga(a.fecha)}</time></span>
-            <h2>${esc(a.titulo)}</h2>
-            <p>${esc(a.metaDescription)}</p>
-            <span class="link-arrow">Leer artículo
-              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </span>
-          </div>
-        </a>`).join('\n');
+  const tarjetas = articulos.map((a) => `    <article class="local local--post">
+      <a class="local-luna" href="/blog/${a.slug}/" tabindex="-1" aria-hidden="true">${a.portada ? `<img src="${a.portada}" alt="" width="1200" height="630" loading="lazy" />` : ''}</a>
+      <div class="ficha">
+        <p class="fecha"><time datetime="${a.fecha}">${fechaLarga(a.fecha)}</time></p>
+        <h2><a href="/blog/${a.slug}/">${esc(a.titulo)}</a></h2>
+        <p>${esc(a.metaDescription)}</p>
+        <a class="vinilo-link" href="/blog/${a.slug}/">Leer artículo</a>
+      </div>
+    </article>`).join('\n');
 
   return pagina({
     origen: 'blog-fuente/',
@@ -282,20 +280,17 @@ function paginaListado(articulos) {
       },
       migas(['Blog', BLOG_URL])
     ],
-    principal: `  <section class="page-hero on-navy">
-    ${fondoPortada}
-    <div class="container">
-      <p class="eyebrow">Blog</p>
-      <h1>${LISTADO.h1}</h1>
-      <p class="lead">${esc(LISTADO.entradilla)}</p>
+    principal: `  <section class="frente" aria-labelledby="titular">
+    <div class="persiana-lamas" aria-hidden="true"></div>
+    <div class="ancho frente-in">
+      <h1 id="titular" class="pintado pintado--blog">${LISTADO.h1.replace(/<em class="accent">(.*?)<\/em>/, '<span class="pintado-verde">$1</span>')}</h1>
+      <p>${esc(LISTADO.entradilla)}</p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="work-grid">
+  <section class="calle">
+    <div class="ancho">
 ${tarjetas}
-      </div>
     </div>
   </section>`
   });

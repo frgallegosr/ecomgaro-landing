@@ -33,6 +33,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,400&family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/site.css" />
 <script>document.documentElement.className += " js";</script>
+<link rel="preload" href="/tienda/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/tienda/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/tienda/tienda.css?v=2" />
 <!-- HEAD:FIN -->
 
 <script type="application/ld+json">
@@ -59,45 +62,40 @@
 }
 </script>
 </head>
-<body>
+<body class="tienda">
 <a class="skip-link" href="#main">Saltar al contenido</a>
 
 <!-- NAV:INICIO -->
-<header class="site-header">
-  <div class="container nav">
-    <a class="nav-logo" href="/" aria-label="Fran Gallegos, inicio">Fran Gallegos</a>
-    <nav class="nav-links" id="navLinks" aria-label="Principal">
-      <a href="/servicios/">Servicios</a>
-      <a href="/trabajos/">Trabajos</a>
-      <a href="/sobre-mi/">Sobre mí</a>
-      <a href="/contacto/">Contacto</a>
-    </nav>
-    <a class="btn btn--neon btn--sm" href="/contacto/" data-cta="menu">Hablemos</a>
-    <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span></button>
-  </div>
+<header class="rotulo" aria-label="Fran Gallegos">
+  <a class="rotulo-nombre" href="/">Fran Gallegos</a>
+  <nav class="rotulo-nav" aria-label="Principal">
+    <a href="/servicios/">Servicios</a>
+    <a href="/trabajos/">Trabajos</a>
+    <a href="/sobre-mi/">Sobre mí</a>
+    <a class="rotulo-cta" href="/contacto/#entra" data-cta="menu">Hablemos</a>
+  </nav>
 </header>
 <!-- NAV:FIN -->
 
 <main id="main">
 
-  <section class="page-hero on-navy">
-    <div class="hero-bg" aria-hidden="true">
-      <span class="aurora aurora--teal"></span>
-      <span class="aurora aurora--sky"></span>
-      <div class="hero-grid"></div>
-    </div>
-    <div class="container">
-      <p class="eyebrow">Contacto</p>
-      <h1>Cuéntame qué <em class="accent">necesitas</em>.</h1>
-      <p class="lead">Leo cada mensaje y te respondo yo. Si prefieres algo más directo, tienes WhatsApp y una llamada de 30 minutos.</p>
+  <section class="frente" aria-labelledby="titular">
+    <div class="persiana-lamas" aria-hidden="true"></div>
+    <div class="ancho frente-in">
+      <h1 id="titular" class="pintado"><span>Cuéntame qué</span> <span class="pintado-verde">necesitas.</span></h1>
+      <p>Leo cada mensaje y te respondo yo. Si prefieres algo más directo, tienes WhatsApp y una llamada de 30 minutos.</p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
+  <section class="puerta" id="entra" aria-label="Formas de contacto">
+    <div class="ancho puerta-grid puerta-grid--contacto">
+      <ul class="timbres">
+        <li><a href="https://wa.me/34613832708?text=Hola%20Fran%2C%20vengo%20de%20tu%20web.%20Quiero%20contarte%20lo%20que%20necesita%20mi%20negocio." target="_blank" rel="noopener noreferrer" data-cta="contacto_whatsapp"><strong>Escríbeme por WhatsApp</strong><span>+34 613 83 27 08</span></a></li>
+        <li><a href="/salud-bienestar/?ir=agenda#agenda" data-cta="contacto_llamada"><strong>Reserva una llamada</strong><span>30 minutos, sin presentación comercial.</span></a></li>
+        <li><a href="mailto:frangallegosgp@gmail.com" data-cta="contacto_email"><strong>Email</strong><span>frangallegosgp@gmail.com</span></a></li>
+      </ul>
+      <div class="puerta-hoja">
       <!-- CONTACTO:INICIO -->
-      <div class="contact-grid">
-        <div class="form-card reveal">
           <form class="form" data-contact-form novalidate>
             <div class="field">
               <label for="f-nombre">Nombre</label>
@@ -131,52 +129,16 @@
             <p class="form-status" role="alert"></p>
             <p class="form-note">Uso tus datos solo para responderte.</p>
           </form>
-        </div>
-
-        <div class="contact-aside">
-          <a class="aside-card reveal" href="https://wa.me/34613832708?text=Hola%20Fran%2C%20vengo%20de%20tu%20web.%20Quiero%20contarte%20lo%20que%20necesita%20mi%20negocio." target="_blank" rel="noopener noreferrer" data-cta="contacto_whatsapp">
-            <span class="aside-top"><strong>Escríbeme por WhatsApp</strong><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            <span>+34 613 83 27 08</span>
-          </a>
-          <a class="aside-card reveal" href="/salud-bienestar/?ir=agenda#agenda" data-cta="contacto_llamada">
-            <span class="aside-top"><strong>Reserva una llamada</strong><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            <span>30 minutos, sin presentación comercial.</span>
-          </a>
-          <a class="aside-card reveal" href="mailto:frangallegosgp@gmail.com" data-cta="contacto_email">
-            <span class="aside-top"><strong>Email</strong><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            <span>frangallegosgp@gmail.com</span>
-          </a>
-        </div>
-      </div>
       <!-- CONTACTO:FIN -->
+      </div>
     </div>
   </section>
 
-  <section class="section section--line">
-    <div class="container">
-      <div class="sec-head reveal">
-        <div>
-          <p class="eyebrow">Qué pasa después</p>
-          <h2 class="h2">Sin compromiso y sin prisa.</h2>
-        </div>
-        <p class="sec-note">Primero entiendo qué necesitas. La propuesta llega después, por escrito.</p>
-      </div>
-      <ol class="steps steps--3">
-        <li class="reveal">
-          <h3>Te respondo</h3>
-          <p>Leo tu mensaje y te contesto con mis dudas o con una primera idea.</p>
-        </li>
-        <li class="reveal">
-          <h3>Hablamos 30 minutos</h3>
-          <p>Si veo que puedo ayudarte, hacemos una llamada para entender tu caso.</p>
-        </li>
-        <li class="reveal">
-          <h3>Propuesta por escrito</h3>
-          <p>Si encajamos, te envío precio, plazos, lo que incluye y lo que no.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
+  <section class="metodo metodo--claro"><div class="ancho">
+    <h2 class="cartel">Sin compromiso y sin prisa</h2>
+    <p class="metodo-nota">Primero entiendo qué necesitas. La propuesta llega después, por escrito.</p>
+    <ol><li><h3>Te respondo</h3><p>Leo tu mensaje y te contesto con mis dudas o con una primera idea.</p></li><li><h3>Hablamos 30 minutos</h3><p>Si veo que puedo ayudarte, hacemos una llamada para entender tu caso.</p></li><li><h3>Propuesta por escrito</h3><p>Si encajamos, te envío precio, plazos, lo que incluye y lo que no.</p></li></ol>
+  </div></section>
 
 </main>
 
@@ -227,5 +189,6 @@
 <!-- PIE:FIN -->
 
 <script src="/site.js" defer></script>
+<script src="/tienda/tienda.js?v=1" defer></script>
 </body>
 </html>
