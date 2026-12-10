@@ -77,109 +77,99 @@
   ]
 }
 </script>
+<link rel="preload" href="/tienda/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/tienda/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/tienda/tienda.css?v=1" />
 </head>
-<body>
-<a class="skip-link" href="#main">Saltar al contenido</a>
+<body class="tienda">
+<a class="skip" href="#main">Saltar al contenido</a>
 
-<!-- NAV:INICIO -->
-<header class="site-header">
-  <div class="container nav">
-    <a class="nav-logo" href="/" aria-label="Fran Gallegos, inicio">Fran Gallegos</a>
-    <nav class="nav-links" id="navLinks" aria-label="Principal">
-      <a href="/servicios/">Servicios</a>
-      <a href="/trabajos/">Trabajos</a>
-      <a href="/sobre-mi/">Sobre mí</a>
-      <a href="/contacto/">Contacto</a>
-    </nav>
-    <a class="btn btn--neon btn--sm" href="/contacto/" data-cta="menu">Hablemos</a>
-    <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span></button>
-  </div>
+<header class="rotulo" aria-label="Fran Gallegos">
+  <a class="rotulo-nombre" href="/">Fran Gallegos</a>
+  <nav class="rotulo-nav" aria-label="Principal">
+    <a href="/servicios/">Servicios</a>
+    <a href="/trabajos/">Trabajos</a>
+    <a href="/sobre-mi/" aria-current="page">Sobre mí</a>
+    <a class="rotulo-cta" href="#entra" data-cta="cabecera">Hablemos</a>
+  </nav>
 </header>
-<!-- NAV:FIN -->
 
 <main id="main">
-
-  <section class="page-hero on-navy">
-    <div class="hero-bg" aria-hidden="true">
-      <span class="aurora aurora--teal"></span>
-      <span class="aurora aurora--sky"></span>
-      <div class="hero-grid"></div>
-    </div>
-    <div class="container">
-      <p class="eyebrow">Quién soy</p>
-      <h1>Hola, soy <em class="accent">Fran</em>.</h1>
-      <p class="lead">Pienso la estrategia de crecimiento de tu negocio y también la construyo: la web, los anuncios y las automatizaciones.</p>
+  <section class="frente frente--yo" aria-labelledby="titular">
+    <div class="persiana-lamas" aria-hidden="true"></div>
+    <div class="ancho yo-grid">
+      <div class="frente-in">
+        <h1 id="titular" class="pintado"><span>Hola,</span> <span class="pintado-verde">soy Fran.</span></h1>
+        <p>Pienso la estrategia de crecimiento de tu negocio y también la construyo: la web, los anuncios y las automatizaciones.</p>
+      </div>
+      <figure class="detras-foto"><img src="/assets/fran-gallegos-2026-10.jpg" alt="Fran Gallegos" width="1000" height="1250" /></figure>
     </div>
   </section>
-
-  <section class="section">
-    <div class="container about-grid">
-      <figure class="about-photo reveal">
-        <img src="/assets/fran-gallegos-2026-10.jpg" alt="Fran Gallegos" width="1000" height="1250" fetchpriority="high" decoding="async" />
-      </figure>
-      <div class="prose reveal">
-        <p class="first">Crecí rodeado del mundo de la salud. Mi madre fue enfermera durante años y, desde pequeño, vi de cerca lo que significa cuidar de los demás.</p>
+  <section class="historia"><div class="ancho historia-grid"><h2 class="cartel">Cómo he llegado hasta aquí</h2><div class="historia-texto">
+        <p>Crecí rodeado del mundo de la salud. Mi madre fue enfermera durante años y, desde pequeño, vi de cerca lo que significa cuidar de los demás.</p>
         <p>Con el tiempo descubrí mi otra gran pasión: el deporte, la naturaleza y un estilo de vida activo.</p>
         <p>Cuando entré en el marketing digital vi lo mismo en muchos negocios: buenos productos y buenos servicios, pero ningún sistema para llegar a las personas adecuadas, convertirlas en clientes y conseguir que vuelvan.</p>
         <p>Por eso me formé con un <strong>Máster en eCommerce y Marketing Digital</strong> en IEBS y me certifiqué como <strong>Growth Partner</strong>.</p>
         <p>Empecé con marcas de salud y bienestar, que siguen siendo mi especialidad. Después llegaron negocios de sectores muy distintos, y con todos trabajo igual.</p>
         <p>Hay algo que me diferencia: no me quedo en la estrategia. También diseño y desarrollo las webs y monto las automatizaciones que la sostienen.</p>
+      </div></div></section>
+  <section class="metodo"><div class="ancho">
+    <h2 class="cartel cartel--oscuro">Tres pasos, en este orden</h2>
+    <ol><li><h3>Auditoría y estrategia</h3><p>Analizo tu situación actual para ver por dónde se escapan clientes y qué conviene hacer primero.</p></li><li><h3>Implementación</h3><p>Construyo lo acordado: captación, web o automatizaciones, adaptadas a tu negocio.</p></li><li><h3>Optimización continua</h3><p>Reviso los datos y ajusto. Las decisiones se toman con lo que se mide, no con intuiciones.</p></li></ol>
+  </div></section>
+  <section class="placas"><div class="ancho">
+    <h2 class="cartel">Máximo 5 marcas a la vez</h2>
+    <p>Así hablas siempre conmigo y soy yo quien hace el trabajo. Si tu proyecto necesita algo que no hago, te lo digo antes de empezar.</p>
+    <ul><li><strong>Trato directo</strong><span>Sin intermediarios ni cuentas que pasan de mano en mano.</span></li><li><strong>Máster en eCommerce y Marketing Digital</strong><span>IEBS</span></li><li><strong>Certificación Growth Partner</strong><span>Captación, conversión y retención.</span></li><li><strong>España y Latam</strong><span>Trabajo en español y en remoto.</span></li></ul>
+  </div></section>
+  <!-- La puerta -->
+  <section class="puerta" id="entra" aria-labelledby="t-puerta">
+    <div class="ancho puerta-grid">
+      <div class="puerta-texto">
+        <h2 id="t-puerta" class="pintado pintado--puerta">Pasa y cuéntame</h2>
+        <p>Leo cada mensaje y te respondo yo. Si lo prefieres, escríbeme por WhatsApp.</p>
+        <a class="wa" href="https://wa.me/34613832708?text=Hola%20Fran%2C%20vengo%20de%20tu%20web.%20Quiero%20contarte%20lo%20que%20necesita%20mi%20negocio." target="_blank" rel="noopener noreferrer" data-cta="contacto_whatsapp">WhatsApp · +34 613 83 27 08</a>
       </div>
-    </div>
-  </section>
-
-  <section class="section section--line">
-    <div class="container">
-      <div class="sec-head reveal">
-        <div>
-          <p class="eyebrow">Cómo trabajo</p>
-          <h2 class="h2">Tres pasos, siempre en este orden.</h2>
-        </div>
-        <p class="sec-note">Primero entiendo tu negocio. Después construyo. Y lo que no funciona se cambia.</p>
+      <div class="puerta-hoja">
+          <form class="form" data-contact-form novalidate>
+            <div class="field">
+              <label for="f-nombre">Nombre</label>
+              <input id="f-nombre" name="first_name" type="text" autocomplete="given-name" maxlength="80" required aria-describedby="e-nombre" />
+              <p class="field-error" id="e-nombre" hidden>Escribe tu nombre.</p>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required aria-describedby="e-email" />
+              <p class="field-error" id="e-email" hidden>Escribe un email válido, por ejemplo nombre@empresa.com.</p>
+            </div>
+            <div class="field">
+              <label for="f-mensaje">¿Qué necesitas?</label>
+              <textarea id="f-mensaje" name="mensaje" rows="5" maxlength="1500" required aria-describedby="e-mensaje"></textarea>
+              <p class="field-error" id="e-mensaje" hidden>Cuéntame en una línea qué necesitas.</p>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="f-web">No rellenes este campo</label>
+              <input id="f-web" name="web" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label class="check">
+                <input name="privacidad" type="checkbox" required aria-describedby="e-privacidad" />
+                <span>He leído y acepto la <a href="/politica-privacidad.html">política de privacidad</a>.</span>
+              </label>
+              <p class="field-error" id="e-privacidad" hidden>Marca la casilla para poder enviarlo.</p>
+            </div>
+            <button class="btn btn--navy" type="submit">Enviar
+              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </button>
+            <p class="form-status" role="alert"></p>
+            <p class="form-note">Uso tus datos solo para responderte.</p>
+          </form>
       </div>
-      <ol class="steps steps--3">
-        <li class="reveal">
-          <h3>Auditoría y estrategia</h3>
-          <p>Analizo tu situación actual para ver por dónde se escapan clientes y qué conviene hacer primero.</p>
-        </li>
-        <li class="reveal">
-          <h3>Implementación</h3>
-          <p>Construyo lo acordado: captación, web o automatizaciones, adaptadas a tu negocio.</p>
-        </li>
-        <li class="reveal">
-          <h3>Optimización continua</h3>
-          <p>Reviso los datos y ajusto. Las decisiones se toman con lo que se mide, no con intuiciones.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section band on-navy" data-anim>
-    <div class="band-bg" aria-hidden="true">
-      <span class="aurora aurora--teal"></span>
-      <span class="aurora aurora--sky"></span>
-    </div>
-    <div class="container band-grid">
-      <div class="reveal">
-        <p class="eyebrow">Por qué pocas marcas</p>
-        <h2 class="h2">Máximo 5 marcas <em class="accent">a la vez</em>.</h2>
-        <p class="lead">Así hablas siempre conmigo y soy yo quien hace el trabajo. Si tu proyecto necesita algo que no hago, te lo digo antes de empezar.</p>
-        <a class="btn btn--neon" href="/contacto/" data-cta="sobre_mi">Quiero hablar contigo
-          <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-        </a>
-      </div>
-      <ul class="facts reveal">
-        <li><strong>Trato directo</strong><span>Sin intermediarios ni cuentas que pasan de mano en mano.</span></li>
-        <li><strong>Máster en eCommerce y Marketing Digital</strong><span>IEBS</span></li>
-        <li><strong>Certificación Growth Partner</strong><span>Captación, conversión y retención.</span></li>
-        <li><strong>España y Latam</strong><span>Trabajo en español y en remoto.</span></li>
-      </ul>
     </div>
   </section>
 
 </main>
 
-<!-- PIE:INICIO -->
 <footer class="site-footer">
   <div class="container">
     <div class="foot-grid">
@@ -223,8 +213,8 @@
     </div>
   </div>
 </footer>
-<!-- PIE:FIN -->
 
 <script src="/site.js" defer></script>
+<script src="/tienda/tienda.js?v=1" defer></script>
 </body>
 </html>

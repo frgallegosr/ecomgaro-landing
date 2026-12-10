@@ -178,7 +178,7 @@
        nada, porque sin consentimiento no se carga ningún medidor. */
     function mostrarAviso() {
       banner.hidden = false;
-      var cta = doc.querySelector('.hero-actions .btn');
+      var cta = doc.querySelector('.hero-actions .btn, .persiana .neon');
       if (!cta || window.scrollY > 40) return;
       var b = banner.getBoundingClientRect();
       var c = cta.getBoundingClientRect();

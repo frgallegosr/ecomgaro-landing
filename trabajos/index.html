@@ -58,191 +58,141 @@
   ]
 }
 </script>
+<link rel="preload" href="/tienda/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/tienda/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/tienda/tienda.css?v=1" />
 </head>
-<body>
-<a class="skip-link" href="#main">Saltar al contenido</a>
+<body class="tienda">
+<a class="skip" href="#main">Saltar al contenido</a>
 
-<!-- NAV:INICIO -->
-<header class="site-header">
-  <div class="container nav">
-    <a class="nav-logo" href="/" aria-label="Fran Gallegos, inicio">Fran Gallegos</a>
-    <nav class="nav-links" id="navLinks" aria-label="Principal">
-      <a href="/servicios/">Servicios</a>
-      <a href="/trabajos/">Trabajos</a>
-      <a href="/sobre-mi/">Sobre mí</a>
-      <a href="/contacto/">Contacto</a>
-    </nav>
-    <a class="btn btn--neon btn--sm" href="/contacto/" data-cta="menu">Hablemos</a>
-    <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span></button>
-  </div>
+<header class="rotulo" aria-label="Fran Gallegos">
+  <a class="rotulo-nombre" href="/">Fran Gallegos</a>
+  <nav class="rotulo-nav" aria-label="Principal">
+    <a href="/servicios/">Servicios</a>
+    <a href="/trabajos/" aria-current="page">Trabajos</a>
+    <a href="/sobre-mi/">Sobre mí</a>
+    <a class="rotulo-cta" href="#entra" data-cta="cabecera">Hablemos</a>
+  </nav>
 </header>
-<!-- NAV:FIN -->
 
 <main id="main">
-
-  <section class="page-hero on-navy">
-    <div class="hero-bg" aria-hidden="true">
-      <span class="aurora aurora--teal"></span>
-      <span class="aurora aurora--sky"></span>
-      <div class="hero-grid"></div>
-    </div>
-    <div class="container">
-      <p class="eyebrow">Trabajos</p>
-      <h1>Sectores distintos, <em class="accent">el mismo método</em>.</h1>
-      <p class="lead">Lo que hice en cada proyecto y, cuando es público, el enlace para que lo veas.</p>
+  <section class="frente" aria-labelledby="titular">
+    <div class="persiana-lamas" aria-hidden="true"></div>
+    <div class="ancho frente-in">
+      <h1 id="titular" class="pintado"><span>Sectores distintos,</span> <span class="pintado-verde">el mismo método.</span></h1>
+      <p>Lo que hice en cada proyecto y, cuando es público, el enlace para que lo veas.</p>
+      
     </div>
   </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="sec-head reveal">
-        <div>
-          <p class="eyebrow">Web y marca</p>
-          <h2 class="h2">Diseño y desarrollo.</h2>
-        </div>
-        <p class="sec-note">Webs corporativas, identidad visual y catálogos.</p>
+  <section class="calle" aria-label="Webs y marcas"><div class="ancho">
+    <article class="local">
+      <a class="local-luna" href="https://panycome-landing.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="/assets/trabajo-panycome.jpg" alt="" loading="lazy" decoding="async" /></a>
+      <div class="ficha">
+        <h2>Pan&amp;Come</h2>
+        <dl><div><dt>Sector</dt><dd>Comida para llevar</dd></div><div><dt>Qué hice</dt><dd>Web</dd></div></dl>
+        <p>Web para un negocio de comida casera en Churriana de la Vega, con llamada y WhatsApp a un toque.</p>
+        <a class="vinilo-link" href="https://panycome-landing.vercel.app/" target="_blank" rel="noopener noreferrer">Entrar en su web</a>
       </div>
-
-      <div class="carrusel reveal" data-carrusel="izquierda" data-anim role="region" aria-label="Webs y marcas">
-      <div class="carrusel-pista">
-        <a class="work-card" href="https://globalzinc.es" target="_blank" rel="noopener noreferrer">
-          <div class="work-media"><img src="/assets/trabajo-globalzinc.jpg" alt="Web de GlobalZinc" width="900" height="855" decoding="async" /></div>
-          <div class="work-body">
-            <span class="work-kicker">Industria</span>
-            <h3>GlobalZinc</h3>
-            <p>Transformados metálicos. Web corporativa con portfolio visual de proyectos industriales.</p>
-            <span class="link-arrow">Ver proyecto
-              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </span>
-          </div>
-        </a>
-        <a class="work-card" href="https://acerozinc.com" target="_blank" rel="noopener noreferrer">
-          <div class="work-media"><img src="/assets/trabajo-acerozinc.jpg" alt="Web de AceroZinc" width="900" height="752" decoding="async" /></div>
-          <div class="work-body">
-            <span class="work-kicker">Industria</span>
-            <h3>AceroZinc</h3>
-            <p>Transformados metálicos. Diseño de web, logo corporativo y catálogo de productos.</p>
-            <span class="link-arrow">Ver proyecto
-              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </span>
-          </div>
-        </a>
-        <a class="work-card" href="https://app-flota-jj.vercel.app/" target="_blank" rel="noopener noreferrer">
-          <div class="work-media work-media--entera"><img src="/assets/trabajo-jjweddingcars.jpg" alt="Web de JJ Wedding Cars" width="900" height="486" loading="lazy" decoding="async" /></div>
-          <div class="work-body">
-            <span class="work-kicker">Bodas</span>
-            <h3>JJ Wedding Cars</h3>
-            <p>Alquiler de coches clásicos para bodas. Diseño web, identidad visual y marca.</p>
-            <span class="link-arrow">Ver proyecto
-              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </span>
-          </div>
-        </a>
-        <a class="work-card" href="https://panycome-landing.vercel.app/" target="_blank" rel="noopener noreferrer">
-          <div class="work-media"><img src="/assets/trabajo-panycome.jpg" alt="Web de Pan&amp;Come" width="900" height="675" loading="lazy" decoding="async" /></div>
-          <div class="work-body">
-            <span class="work-kicker">Comida para llevar</span>
-            <h3>Pan&amp;Come</h3>
-            <p>Web para un negocio de comida casera en Churriana de la Vega, con llamada y WhatsApp a un toque.</p>
-            <span class="link-arrow">Ver proyecto
-              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </span>
-          </div>
-        </a>
-        <a class="work-card" href="https://hedmon-barberia.vercel.app/" target="_blank" rel="noopener noreferrer">
-          <div class="work-media"><img src="/assets/trabajo-hedmon.jpg" alt="Web de Hedmon Barbería" width="900" height="675" loading="lazy" decoding="async" /></div>
-          <div class="work-body">
-            <span class="work-kicker">Barbería</span>
-            <h3>Hedmon Barbería</h3>
-            <p>Web para una barbería de caballero en Granada, con reserva directa.</p>
-            <span class="link-arrow">Ver proyecto
-              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </span>
-          </div>
-        </a>
-        <a class="work-card" href="https://trasterosalmeritras.es/" target="_blank" rel="noopener noreferrer">
-          <div class="work-media"><img src="/assets/trabajo-trastero.jpg" alt="Web de Trasteros Almeritras" width="900" height="866" loading="lazy" decoding="async" /><span class="obra-cinta" aria-hidden="true"><span>En construcción</span></span></div>
-          <div class="work-body">
-            <span class="work-kicker">Trasteros</span>
-            <h3>Trasteros Almeritras</h3>
-            <p>Web y diseño de identidad visual para un servicio de trasteros. Todavía no está abierta al público.</p>
-            <span class="link-arrow">Ver el aviso de obra
-              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </span>
-          </div>
-        </a>
+    </article>
+    <article class="local">
+      <a class="local-luna" href="https://hedmon-barberia.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="/assets/trabajo-hedmon.jpg" alt="" loading="lazy" decoding="async" /></a>
+      <div class="ficha">
+        <h2>Hedmon Barbería</h2>
+        <dl><div><dt>Sector</dt><dd>Barbería</dd></div><div><dt>Qué hice</dt><dd>Web</dd></div></dl>
+        <p>Web para una barbería de caballero en Granada, con reserva directa.</p>
+        <a class="vinilo-link" href="https://hedmon-barberia.vercel.app/" target="_blank" rel="noopener noreferrer">Entrar en su web</a>
       </div>
+    </article>
+    <article class="local">
+      <a class="local-luna" href="https://globalzinc.es" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="/assets/trabajo-globalzinc.jpg" alt="" loading="lazy" decoding="async" /></a>
+      <div class="ficha">
+        <h2>GlobalZinc</h2>
+        <dl><div><dt>Sector</dt><dd>Industria</dd></div><div><dt>Qué hice</dt><dd>Web y portfolio</dd></div></dl>
+        <p>Transformados metálicos. Web corporativa con portfolio visual de proyectos industriales.</p>
+        <a class="vinilo-link" href="https://globalzinc.es" target="_blank" rel="noopener noreferrer">Entrar en su web</a>
       </div>
-    </div>
-  </section>
-
-  <section class="section section--line">
-    <div class="container">
-      <div class="sec-head reveal">
-        <div>
-          <p class="eyebrow">Captación y retención</p>
-          <h2 class="h2">Sistemas de crecimiento.</h2>
-        </div>
-        <p class="sec-note">Anuncios, embudos y email trabajando juntos.</p>
+    </article>
+    <article class="local">
+      <a class="local-luna" href="https://acerozinc.com" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="/assets/trabajo-acerozinc.jpg" alt="" loading="lazy" decoding="async" /></a>
+      <div class="ficha">
+        <h2>AceroZinc</h2>
+        <dl><div><dt>Sector</dt><dd>Industria</dd></div><div><dt>Qué hice</dt><dd>Web, logo y catálogo</dd></div></dl>
+        <p>Transformados metálicos. Diseño de web, logo corporativo y catálogo de productos.</p>
+        <a class="vinilo-link" href="https://acerozinc.com" target="_blank" rel="noopener noreferrer">Entrar en su web</a>
       </div>
-
-      <div class="carrusel reveal" data-carrusel="derecha" data-anim role="region" aria-label="Sistemas de crecimiento">
-      <div class="carrusel-pista">
-        <article class="work-card">
-          <div class="work-media work-media--logo"><img src="/assets/logo-kumariyoga.png" alt="Kumari Yoga" width="520" height="167" loading="lazy" decoding="async" /></div>
-          <div class="work-body">
-            <span class="work-kicker">Captación y email</span>
-            <h3>Kumari Yoga</h3>
-            <p>Yoga online. Landing de captación, anuncios en Meta y secuencia de emails para la prueba gratuita.</p>
-          </div>
-        </article>
-        <article class="work-card">
-          <div class="work-media work-media--logo"><img src="/assets/logo-agefit.png" alt="AgeFit" width="290" height="110" loading="lazy" decoding="async" /></div>
-          <div class="work-body">
-            <span class="work-kicker">Captación y email</span>
-            <h3>AgeFit</h3>
-            <p>Captación de pago, email marketing automatizado y programa de retención.</p>
-          </div>
-        </article>
-        <article class="work-card">
-          <div class="work-media work-media--logo"><img src="/assets/logo-shecanlove.png" alt="SheCanLove" width="543" height="165" loading="lazy" decoding="async" /></div>
-          <div class="work-body">
-            <span class="work-kicker">Embudo</span>
-            <h3>SheCanLove</h3>
-            <p>Rediseño del embudo de captación, con un recorrido claro desde el anuncio hasta la compra.</p>
-          </div>
-        </article>
-        <article class="work-card">
-          <div class="work-media work-media--logo"><img src="/assets/logo-jorgeplanas.png" alt="Dr. Jorge Planas" width="407" height="124" loading="lazy" decoding="async" /></div>
-          <div class="work-body">
-            <span class="work-kicker">Sistema completo</span>
-            <h3>Dr. Jorge Planas</h3>
-            <p>Captación, conversión y retención integradas en una sola arquitectura.</p>
-          </div>
-        </article>
+    </article>
+    <article class="local entera">
+      <a class="local-luna" href="https://app-flota-jj.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="/assets/trabajo-jjweddingcars.jpg" alt="" loading="lazy" decoding="async" /></a>
+      <div class="ficha">
+        <h2>JJ Wedding Cars</h2>
+        <dl><div><dt>Sector</dt><dd>Bodas</dd></div><div><dt>Qué hice</dt><dd>Web, identidad y marca</dd></div></dl>
+        <p>Alquiler de coches clásicos para bodas. Diseño web, identidad visual y marca.</p>
+        <a class="vinilo-link" href="https://app-flota-jj.vercel.app/" target="_blank" rel="noopener noreferrer">Entrar en su web</a>
       </div>
+    </article>
+    <article class="local obra">
+      <a class="local-luna" href="https://trasterosalmeritras.es/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="/assets/trabajo-trastero.jpg" alt="" loading="lazy" decoding="async" /><span class="cinta-obra" aria-hidden="true"><span>En obra</span></span></a>
+      <div class="ficha">
+        <h2>Trasteros Almeritras</h2>
+        <dl><div><dt>Sector</dt><dd>Trasteros</dd></div><div><dt>Qué hice</dt><dd>Web e identidad</dd></div></dl>
+        <p>Web y diseño de identidad visual para un servicio de trasteros. Todavía no está abierta al público.</p>
+        <a class="vinilo-link" href="https://trasterosalmeritras.es/" target="_blank" rel="noopener noreferrer">Ver el aviso de obra</a>
       </div>
-    </div>
-  </section>
-
-  <section class="section band on-navy cta-band" data-anim>
-    <div class="band-bg" aria-hidden="true">
-      <span class="aurora aurora--teal"></span>
-      <span class="aurora aurora--sky"></span>
-    </div>
-    <div class="container reveal">
-      <p class="eyebrow">Tu negocio</p>
-      <h2 class="h2">¿Es de <em class="accent">otro sector</em>?</h2>
-      <p class="lead">Mejor. Cuéntame cómo llega hoy un cliente hasta ti y vemos qué falta.</p>
-      <a class="btn btn--neon" href="/contacto/" data-cta="trabajos">Quiero hablar contigo
-        <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-      </a>
+    </article>
+  </div></section>
+  <section class="trastienda"><div class="ancho">
+    <h2 class="cartel cartel--oscuro">En la trastienda</h2>
+    <p class="trastienda-nota">Lo que no se ve desde la calle: anuncios, embudos y email trabajando juntos.</p>
+    <ul class="estante"><li><span class="logo"><img src="/assets/logo-kumariyoga.png" alt="Kumari Yoga" loading="lazy" /></span><h3>Kumari Yoga</h3><span class="que">Captación y email</span><p>Yoga online. Landing de captación, anuncios en Meta y secuencia de emails para la prueba gratuita.</p></li><li><span class="logo"><img src="/assets/logo-agefit.png" alt="AgeFit" loading="lazy" /></span><h3>AgeFit</h3><span class="que">Captación y email</span><p>Captación de pago, email marketing automatizado y programa de retención.</p></li><li><span class="logo"><img src="/assets/logo-shecanlove.png" alt="SheCanLove" loading="lazy" /></span><h3>SheCanLove</h3><span class="que">Embudo</span><p>Rediseño del embudo de captación, con un recorrido claro desde el anuncio hasta la compra.</p></li><li><span class="logo"><img src="/assets/logo-jorgeplanas.png" alt="Dr. Jorge Planas" loading="lazy" /></span><h3>Dr. Jorge Planas</h3><span class="que">Sistema completo</span><p>Captación, conversión y retención integradas en una sola arquitectura.</p></li></ul>
+  </div></section>
+  <!-- La puerta -->
+  <section class="puerta" id="entra" aria-labelledby="t-puerta">
+    <div class="ancho puerta-grid">
+      <div class="puerta-texto">
+        <h2 id="t-puerta" class="pintado pintado--puerta">¿Es de otro sector?</h2>
+        <p>Mejor. Cuéntame cómo llega hoy un cliente hasta ti y vemos qué falta.</p>
+        <a class="wa" href="https://wa.me/34613832708?text=Hola%20Fran%2C%20vengo%20de%20tu%20web.%20Quiero%20contarte%20lo%20que%20necesita%20mi%20negocio." target="_blank" rel="noopener noreferrer" data-cta="contacto_whatsapp">WhatsApp · +34 613 83 27 08</a>
+      </div>
+      <div class="puerta-hoja">
+          <form class="form" data-contact-form novalidate>
+            <div class="field">
+              <label for="f-nombre">Nombre</label>
+              <input id="f-nombre" name="first_name" type="text" autocomplete="given-name" maxlength="80" required aria-describedby="e-nombre" />
+              <p class="field-error" id="e-nombre" hidden>Escribe tu nombre.</p>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required aria-describedby="e-email" />
+              <p class="field-error" id="e-email" hidden>Escribe un email válido, por ejemplo nombre@empresa.com.</p>
+            </div>
+            <div class="field">
+              <label for="f-mensaje">¿Qué necesitas?</label>
+              <textarea id="f-mensaje" name="mensaje" rows="5" maxlength="1500" required aria-describedby="e-mensaje"></textarea>
+              <p class="field-error" id="e-mensaje" hidden>Cuéntame en una línea qué necesitas.</p>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="f-web">No rellenes este campo</label>
+              <input id="f-web" name="web" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label class="check">
+                <input name="privacidad" type="checkbox" required aria-describedby="e-privacidad" />
+                <span>He leído y acepto la <a href="/politica-privacidad.html">política de privacidad</a>.</span>
+              </label>
+              <p class="field-error" id="e-privacidad" hidden>Marca la casilla para poder enviarlo.</p>
+            </div>
+            <button class="btn btn--navy" type="submit">Enviar
+              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </button>
+            <p class="form-status" role="alert"></p>
+            <p class="form-note">Uso tus datos solo para responderte.</p>
+          </form>
+      </div>
     </div>
   </section>
 
 </main>
 
-<!-- PIE:INICIO -->
 <footer class="site-footer">
   <div class="container">
     <div class="foot-grid">
@@ -286,8 +236,8 @@
     </div>
   </div>
 </footer>
-<!-- PIE:FIN -->
 
 <script src="/site.js" defer></script>
+<script src="/tienda/tienda.js?v=1" defer></script>
 </body>
 </html>

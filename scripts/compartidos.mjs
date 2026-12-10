@@ -15,13 +15,11 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
-const FUENTE = 'index.html';
-const PAGINAS = {
-  'sobre-mi/index.html': ['HEAD', 'NAV', 'PIE'],
-  'servicios/index.html': ['HEAD', 'NAV', 'PIE'],
-  'trabajos/index.html': ['HEAD', 'NAV', 'PIE'],
-  'contacto/index.html': ['HEAD', 'NAV', 'PIE', 'CONTACTO']
-};
+// Desde el 10-12-2026 Inicio, Sobre mí, Servicios y Trabajos usan el diseño «tienda»
+// (tienda/tienda.css) con su propia cabecera: ya no comparten bloques. La fuente del
+// menú y el pie antiguos (Contacto y blog) es contacto/index.html.
+const FUENTE = 'contacto/index.html';
+const PAGINAS = {};
 const sync = process.argv.includes('--sync');
 
 const leer = (f) => readFileSync(join(raiz, f), 'utf8');

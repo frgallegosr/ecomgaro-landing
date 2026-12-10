@@ -5,7 +5,7 @@
 //   node scripts/blog.mjs          genera blog/, sitemap.xml y llms.txt
 //   node scripts/blog.mjs --check  comprueba que lo generado está al día (exit 1 si no)
 //
-// La cabecera común, el menú y el pie salen de index.html (mismos bloques que
+// La cabecera común, el menú y el pie salen de contacto/index.html (mismos bloques que
 // scripts/compartidos.mjs). Cómo escribir un artículo: blog-fuente/_LEEME.md.
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -109,20 +109,20 @@ function leerArticulo(archivo) {
 }
 
 /* ---------- Plantillas ---------- */
-const inicio = leer('index.html');
+const inicio = leer('contacto/index.html');
 function bloque(nombre) {
   const a = `<!-- ${nombre}:INICIO -->`;
   const b = `<!-- ${nombre}:FIN -->`;
   const i = inicio.indexOf(a);
   const j = inicio.indexOf(b);
-  if (i === -1 || j < i) throw new Error(`index.html: falta el bloque ${nombre}`);
+  if (i === -1 || j < i) throw new Error(`contacto/index.html: falta el bloque ${nombre}`);
   return inicio.slice(i + a.length, j).trim();
 }
 
 /* Cambia el contenido de una <meta> del bloque común; falla si ya no existe. */
 function cambiarMeta(head, clave, valor) {
   const re = new RegExp(`(<meta (?:property|name)="${clave}" content=")[^"]*(")`);
-  if (!re.test(head)) throw new Error(`index.html: el bloque HEAD ya no tiene la meta ${clave}`);
+  if (!re.test(head)) throw new Error(`contacto/index.html: el bloque HEAD ya no tiene la meta ${clave}`);
   return head.replace(re, (_, a, b) => a + attr(valor) + b);
 }
 const quitarMeta = (head, clave) => head.replace(new RegExp(`<meta property="${clave}" content="[^"]*" />\\n?`), '');

@@ -103,208 +103,111 @@
   ]
 }
 </script>
+<link rel="preload" href="/tienda/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/tienda/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/tienda/tienda.css?v=1" />
 </head>
-<body>
-<a class="skip-link" href="#main">Saltar al contenido</a>
+<body class="tienda">
+<a class="skip" href="#main">Saltar al contenido</a>
 
-<!-- NAV:INICIO -->
-<header class="site-header">
-  <div class="container nav">
-    <a class="nav-logo" href="/" aria-label="Fran Gallegos, inicio">Fran Gallegos</a>
-    <nav class="nav-links" id="navLinks" aria-label="Principal">
-      <a href="/servicios/">Servicios</a>
-      <a href="/trabajos/">Trabajos</a>
-      <a href="/sobre-mi/">Sobre mí</a>
-      <a href="/contacto/">Contacto</a>
-    </nav>
-    <a class="btn btn--neon btn--sm" href="/contacto/" data-cta="menu">Hablemos</a>
-    <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span></button>
-  </div>
+<header class="rotulo" aria-label="Fran Gallegos">
+  <a class="rotulo-nombre" href="/">Fran Gallegos</a>
+  <nav class="rotulo-nav" aria-label="Principal">
+    <a href="/servicios/" aria-current="page">Servicios</a>
+    <a href="/trabajos/">Trabajos</a>
+    <a href="/sobre-mi/">Sobre mí</a>
+    <a class="rotulo-cta" href="#entra" data-cta="cabecera">Hablemos</a>
+  </nav>
 </header>
-<!-- NAV:FIN -->
 
 <main id="main">
-
-  <section class="page-hero on-navy">
-    <div class="hero-bg" aria-hidden="true">
-      <span class="aurora aurora--teal"></span>
-      <span class="aurora aurora--sky"></span>
-      <div class="hero-grid"></div>
-    </div>
-    <div class="container">
-      <p class="eyebrow">Servicios</p>
-      <h1>Lo que puedo hacer por <em class="accent">tu negocio</em>.</h1>
-      <p class="lead">Tres servicios que se pueden contratar por separado y que rinden más juntos.</p>
+  <section class="frente" aria-labelledby="titular">
+    <div class="persiana-lamas" aria-hidden="true"></div>
+    <div class="ancho frente-in">
+      <h1 id="titular" class="pintado"><span>Elige por dónde</span> <span class="pintado-verde">te aprieta.</span></h1>
+      <p>Tres servicios que se pueden contratar por separado y que rinden más juntos.</p>
+      <nav class="letreros" aria-label="En esta página"><a href="#marketing-digital">Marketing digital</a><a href="#webs-y-landings">Webs y landings</a><a href="#automatizaciones-e-ia">Automatizaciones e IA</a></nav>
     </div>
   </section>
-
-  <section class="section">
-    <div class="container svc-layout">
-
-      <nav class="svc-index" aria-label="En esta página">
-        <p>En esta página</p>
-        <a href="#marketing-digital">Marketing digital</a>
-        <a href="#webs-y-landings">Webs y landings</a>
-        <a href="#automatizaciones-e-ia">Automatizaciones e IA</a>
-        <a href="#preguntas">Preguntas generales</a>
-      </nav>
-
-      <div>
-
-        <!-- ============= MARKETING DIGITAL ============= -->
-        <article class="svc-block" id="marketing-digital">
-          <p class="eyebrow">Captación</p>
-          <h2 class="h2">Marketing digital</h2>
-          <div class="qa">
-            <div>
-              <h3>¿Qué es?</h3>
-              <p>Planifico y gestiono la captación de tu negocio: los anuncios, la página a la que llegan y los emails que siguen después. Las tres piezas se diseñan juntas para que cada visita tenga un recorrido claro hasta el contacto o la compra.</p>
-            </div>
-            <div>
-              <h3>¿Para quién es?</h3>
-              <p>Para negocios que ya venden y quieren que los clientes lleguen de forma constante, sin depender de rachas ni de promociones.</p>
-            </div>
-          </div>
-          <div class="includes">
-            <h3>Qué incluye</h3>
-            <ul>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Anuncios en Meta Ads y Google Ads.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Embudos y páginas de aterrizaje.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Email marketing y secuencias automáticas: bienvenida, carrito abandonado y recuperación.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Medición: qué campaña trae cada contacto.</span></li>
-            </ul>
-          </div>
-          <div class="faq">
-            <details>
-              <summary><h3>¿Gestionas solo los anuncios?</h3><span class="plus" aria-hidden="true"></span></summary>
-              <p class="answer">Puedo hacerlo, pero no lo recomiendo. Un anuncio que lleva a una página confusa pierde dinero. Por eso reviso siempre el recorrido completo: anuncio, página y seguimiento. Si ya tienes una pieza que funciona, la mantengo y trabajo sobre el resto.</p>
-            </details>
-            <details>
-              <summary><h3>¿Cuánto tarda en notarse?</h3><span class="plus" aria-hidden="true"></span></summary>
-              <p class="answer">Los primeros indicadores suelen verse entre 30 y 45 días después de activar la captación. Que el sistema se asiente lleva entre 90 y 120 días.</p>
-            </details>
-          </div>
-        </article>
-
-        <!-- ============= WEBS Y LANDINGS ============= -->
-        <article class="svc-block" id="webs-y-landings">
-          <p class="eyebrow">Presencia</p>
-          <h2 class="h2">Webs y landings</h2>
-          <div class="qa">
-            <div>
-              <h3>¿Qué es?</h3>
-              <p>Diseño y desarrollo webs y páginas de aterrizaje. Me ocupo del texto, del diseño y del código, y las entrego medidas: sabrás cuánta gente entra, de dónde viene y cuánta te escribe.</p>
-            </div>
-            <div>
-              <h3>¿Para quién es?</h3>
-              <p>Para negocios sin web, con una web que no trae contactos, o que necesitan una página concreta para una campaña.</p>
-            </div>
-          </div>
-          <div class="includes">
-            <h3>Qué incluye</h3>
-            <ul>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Diseño a medida con tu marca.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Textos pensados para que te escriban o te compren.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Preparación para Google y para los buscadores de IA.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Formularios conectados a tu CRM o a tu correo.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Medición y cookies conforme al RGPD.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Logo e identidad visual, si aún no los tienes.</span></li>
-            </ul>
-          </div>
-          <div class="faq">
-            <details>
-              <summary><h3>¿Qué diferencia hay entre una web y una landing?</h3><span class="plus" aria-hidden="true"></span></summary>
-              <p class="answer">Una web presenta tu negocio completo y sirve para que te encuentren en Google. Una landing es una sola página con un único objetivo, normalmente recibir a quien llega desde un anuncio. Lo habitual es necesitar las dos: la web para el largo plazo y la landing para las campañas.</p>
-            </details>
-            <details>
-              <summary><h3>¿La web queda preparada para Google y para la IA?</h3><span class="plus" aria-hidden="true"></span></summary>
-              <p class="answer">Sí. Cada página se entrega con su título y descripción, datos estructurados, mapa del sitio y una estructura de preguntas y respuestas que tanto Google como los buscadores de IA pueden leer y citar. También cuido la velocidad de carga, que influye en el posicionamiento.</p>
-            </details>
-          </div>
-        </article>
-
-        <!-- ============= AUTOMATIZACIONES E IA ============= -->
-        <article class="svc-block" id="automatizaciones-e-ia">
-          <p class="eyebrow">Operación</p>
-          <h2 class="h2">Automatizaciones e IA</h2>
-          <div class="qa">
-            <div>
-              <h3>¿Qué es?</h3>
-              <p>Conecto las herramientas de tu negocio para que el trabajo repetitivo se haga solo. Un contacto entra por la web, queda guardado en tu CRM, recibe respuesta y, si procede, una cita en tu agenda. Donde aporta, añado IA para redactar, clasificar o resumir.</p>
-            </div>
-            <div>
-              <h3>¿Para quién es?</h3>
-              <p>Para negocios que pierden contactos por tardar en responder, y para equipos pequeños que dedican horas cada semana a tareas que se repiten.</p>
-            </div>
-          </div>
-          <div class="includes">
-            <h3>Qué incluye</h3>
-            <ul>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>CRM con seguimiento automático de cada contacto.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Respuestas y recordatorios automáticos por email.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Reserva de citas conectada a tu calendario.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Informes periódicos sin trabajo manual.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Asistentes de IA para tareas concretas: borradores, clasificación y resúmenes.</span></li>
-            </ul>
-          </div>
-          <div class="faq">
-            <details>
-              <summary><h3>¿Tengo que cambiar las herramientas que ya uso?</h3><span class="plus" aria-hidden="true"></span></summary>
-              <p class="answer">No necesariamente. Primero miro qué usas y qué se puede conectar. Solo propongo cambiar una herramienta cuando la actual impide automatizar algo importante, y te explico el motivo y el coste antes de tocar nada.</p>
-            </details>
-            <details>
-              <summary><h3>¿La IA va a hablar con mis clientes sin que yo lo revise?</h3><span class="plus" aria-hidden="true"></span></summary>
-              <p class="answer">Solo si tú lo decides. Lo habitual es empezar con la IA preparando borradores que una persona aprueba, y automatizar del todo únicamente las respuestas simples y repetitivas. Tú marcas qué se envía solo y qué pasa antes por ti.</p>
-            </details>
-          </div>
-        </article>
-
-        <!-- ============= PREGUNTAS GENERALES ============= -->
-        <article class="svc-block" id="preguntas">
-          <p class="eyebrow">Preguntas generales</p>
-          <h2 class="h2">Antes de escribirme.</h2>
-          <div class="faq">
-            <details>
-              <summary><h3>¿Trabajas con cualquier sector?</h3><span class="plus" aria-hidden="true"></span></summary>
-              <p class="answer">Sí. He trabajado con industria, bodas, trasteros y marcas de salud y bienestar. El método es el mismo: entender cómo llega hoy un cliente a tu negocio y construir lo que falta. Donde tengo más recorrido es en salud y bienestar y en eCommerce.</p>
-            </details>
-            <details>
-              <summary><h3>¿Eres una agencia?</h3><span class="plus" aria-hidden="true"></span></summary>
-              <p class="answer">No. Trabajo solo y con un máximo de 5 marcas a la vez. Hablas conmigo y soy yo quien diseña y construye. Si tu proyecto necesita algo que no hago, te lo digo antes de empezar.</p>
-            </details>
-            <details>
-              <summary><h3>¿Cuánto cuesta?</h3><span class="plus" aria-hidden="true"></span></summary>
-              <p class="answer">Depende del alcance. Después de una primera conversación te paso una propuesta por escrito, con precio, plazos, lo que incluye y lo que no.</p>
-            </details>
-            <details>
-              <summary><h3>¿Cómo empezamos?</h3><span class="plus" aria-hidden="true"></span></summary>
-              <p class="answer">Me escribes contándome qué necesitas. Si veo que puedo ayudarte, hacemos una llamada de 30 minutos y, si encajamos, te envío la propuesta.</p>
-            </details>
-          </div>
-        </article>
-
+  <section class="mostrador-svc" id="marketing-digital"><div class="ancho svc-grid">
+    <div>
+      <h2 class="colgante">Marketing digital</h2>
+      <p class="svc-que">Planifico y gestiono la captación de tu negocio: los anuncios, la página a la que llegan y los emails que siguen después. Las tres piezas se diseñan juntas para que cada visita tenga un recorrido claro hasta el contacto o la compra.</p>
+      <p class="svc-quien"><strong>Es para ti si…</strong> Para negocios que ya venden y quieren que los clientes lleguen de forma constante, sin depender de rachas ni de promociones.</p>
+      <a class="encargar" href="#entra" data-cta="servicios" data-necesidad="Quiero hablar de marketing digital: ">Quiero que me lleguen clientes</a>
+    </div>
+    <div class="ticket"><h3>Qué incluye</h3><ul><li>Anuncios en Meta Ads y Google Ads.</li><li>Embudos y páginas de aterrizaje.</li><li>Email marketing y secuencias automáticas: bienvenida, carrito abandonado y recuperación.</li><li>Medición: qué campaña trae cada contacto.</li></ul></div>
+    <div class="preg preg--ancha"><details><summary><h3>¿Gestionas solo los anuncios?</h3></summary><p>Puedo hacerlo, pero no lo recomiendo. Un anuncio que lleva a una página confusa pierde dinero. Por eso reviso siempre el recorrido completo: anuncio, página y seguimiento. Si ya tienes una pieza que funciona, la mantengo y trabajo sobre el resto.</p></details><details><summary><h3>¿Cuánto tarda en notarse?</h3></summary><p>Los primeros indicadores suelen verse entre 30 y 45 días después de activar la captación. Que el sistema se asiente lleva entre 90 y 120 días.</p></details></div>
+  </div></section>
+  <section class="mostrador-svc alterna" id="webs-y-landings"><div class="ancho svc-grid">
+    <div>
+      <h2 class="colgante">Webs y landings</h2>
+      <p class="svc-que">Diseño y desarrollo webs y páginas de aterrizaje. Me ocupo del texto, del diseño y del código, y las entrego medidas: sabrás cuánta gente entra, de dónde viene y cuánta te escribe.</p>
+      <p class="svc-quien"><strong>Es para ti si…</strong> Para negocios sin web, con una web que no trae contactos, o que necesitan una página concreta para una campaña.</p>
+      <a class="encargar" href="#entra" data-cta="servicios" data-necesidad="Quiero hablar de una web o landing: ">Quiero una web que traiga contactos</a>
+    </div>
+    <div class="ticket"><h3>Qué incluye</h3><ul><li>Diseño a medida con tu marca.</li><li>Textos pensados para que te escriban o te compren.</li><li>Preparación para Google y para los buscadores de IA.</li><li>Formularios conectados a tu CRM o a tu correo.</li><li>Medición y cookies conforme al RGPD.</li><li>Logo e identidad visual, si aún no los tienes.</li></ul></div>
+    <div class="preg preg--ancha"><details><summary><h3>¿Qué diferencia hay entre una web y una landing?</h3></summary><p>Una web presenta tu negocio completo y sirve para que te encuentren en Google. Una landing es una sola página con un único objetivo, normalmente recibir a quien llega desde un anuncio. Lo habitual es necesitar las dos: la web para el largo plazo y la landing para las campañas.</p></details><details><summary><h3>¿La web queda preparada para Google y para la IA?</h3></summary><p>Sí. Cada página se entrega con su título y descripción, datos estructurados, mapa del sitio y una estructura de preguntas y respuestas que tanto Google como los buscadores de IA pueden leer y citar. También cuido la velocidad de carga, que influye en el posicionamiento.</p></details></div>
+  </div></section>
+  <section class="mostrador-svc" id="automatizaciones-e-ia"><div class="ancho svc-grid">
+    <div>
+      <h2 class="colgante">Automatizaciones e IA</h2>
+      <p class="svc-que">Conecto las herramientas de tu negocio para que el trabajo repetitivo se haga solo. Un contacto entra por la web, queda guardado en tu CRM, recibe respuesta y, si procede, una cita en tu agenda. Donde aporta, añado IA para redactar, clasificar o resumir.</p>
+      <p class="svc-quien"><strong>Es para ti si…</strong> Para negocios que pierden contactos por tardar en responder, y para equipos pequeños que dedican horas cada semana a tareas que se repiten.</p>
+      <a class="encargar" href="#entra" data-cta="servicios" data-necesidad="Quiero hablar de automatizaciones e IA: ">Quiero dejar de hacerlo a mano</a>
+    </div>
+    <div class="ticket"><h3>Qué incluye</h3><ul><li>CRM con seguimiento automático de cada contacto.</li><li>Respuestas y recordatorios automáticos por email.</li><li>Reserva de citas conectada a tu calendario.</li><li>Informes periódicos sin trabajo manual.</li><li>Asistentes de IA para tareas concretas: borradores, clasificación y resúmenes.</li></ul></div>
+    <div class="preg preg--ancha"><details><summary><h3>¿Tengo que cambiar las herramientas que ya uso?</h3></summary><p>No necesariamente. Primero miro qué usas y qué se puede conectar. Solo propongo cambiar una herramienta cuando la actual impide automatizar algo importante, y te explico el motivo y el coste antes de tocar nada.</p></details><details><summary><h3>¿La IA va a hablar con mis clientes sin que yo lo revise?</h3></summary><p>Solo si tú lo decides. Lo habitual es empezar con la IA preparando borradores que una persona aprueba, y automatizar del todo únicamente las respuestas simples y repetitivas. Tú marcas qué se envía solo y qué pasa antes por ti.</p></details></div>
+  </div></section>
+  <section class="dudas" id="preguntas"><div class="ancho dudas-grid"><h2 class="cartel">Antes de escribirme</h2><div class="preg"><details><summary><h3>¿Trabajas con cualquier sector?</h3></summary><p>Sí. He trabajado con industria, bodas, trasteros y marcas de salud y bienestar. El método es el mismo: entender cómo llega hoy un cliente a tu negocio y construir lo que falta. Donde tengo más recorrido es en salud y bienestar y en eCommerce.</p></details><details><summary><h3>¿Eres una agencia?</h3></summary><p>No. Trabajo solo y con un máximo de 5 marcas a la vez. Hablas conmigo y soy yo quien diseña y construye. Si tu proyecto necesita algo que no hago, te lo digo antes de empezar.</p></details><details><summary><h3>¿Cuánto cuesta?</h3></summary><p>Depende del alcance. Después de una primera conversación te paso una propuesta por escrito, con precio, plazos, lo que incluye y lo que no.</p></details><details><summary><h3>¿Cómo empezamos?</h3></summary><p>Me escribes contándome qué necesitas. Si veo que puedo ayudarte, hacemos una llamada de 30 minutos y, si encajamos, te envío la propuesta.</p></details></div></div></section>
+  <!-- La puerta -->
+  <section class="puerta" id="entra" aria-labelledby="t-puerta">
+    <div class="ancho puerta-grid">
+      <div class="puerta-texto">
+        <h2 id="t-puerta" class="pintado pintado--puerta">¿No sabes cuál?</h2>
+        <p>Cuéntame qué te pasa y te digo por dónde empezaría yo.</p>
+        <a class="wa" href="https://wa.me/34613832708?text=Hola%20Fran%2C%20vengo%20de%20tu%20web.%20Quiero%20contarte%20lo%20que%20necesita%20mi%20negocio." target="_blank" rel="noopener noreferrer" data-cta="contacto_whatsapp">WhatsApp · +34 613 83 27 08</a>
       </div>
-    </div>
-  </section>
-
-  <section class="section band on-navy cta-band" data-anim>
-    <div class="band-bg" aria-hidden="true">
-      <span class="aurora aurora--teal"></span>
-      <span class="aurora aurora--sky"></span>
-    </div>
-    <div class="container reveal">
-      <p class="eyebrow">Por dónde empezar</p>
-      <h2 class="h2">¿No sabes cuál <em class="accent">necesitas</em>?</h2>
-      <p class="lead">Cuéntame qué te pasa y te digo por dónde empezaría yo.</p>
-      <a class="btn btn--neon" href="/contacto/" data-cta="servicios">Quiero hablar contigo
-        <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-      </a>
+      <div class="puerta-hoja">
+          <form class="form" data-contact-form novalidate>
+            <div class="field">
+              <label for="f-nombre">Nombre</label>
+              <input id="f-nombre" name="first_name" type="text" autocomplete="given-name" maxlength="80" required aria-describedby="e-nombre" />
+              <p class="field-error" id="e-nombre" hidden>Escribe tu nombre.</p>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required aria-describedby="e-email" />
+              <p class="field-error" id="e-email" hidden>Escribe un email válido, por ejemplo nombre@empresa.com.</p>
+            </div>
+            <div class="field">
+              <label for="f-mensaje">¿Qué necesitas?</label>
+              <textarea id="f-mensaje" name="mensaje" rows="5" maxlength="1500" required aria-describedby="e-mensaje"></textarea>
+              <p class="field-error" id="e-mensaje" hidden>Cuéntame en una línea qué necesitas.</p>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="f-web">No rellenes este campo</label>
+              <input id="f-web" name="web" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label class="check">
+                <input name="privacidad" type="checkbox" required aria-describedby="e-privacidad" />
+                <span>He leído y acepto la <a href="/politica-privacidad.html">política de privacidad</a>.</span>
+              </label>
+              <p class="field-error" id="e-privacidad" hidden>Marca la casilla para poder enviarlo.</p>
+            </div>
+            <button class="btn btn--navy" type="submit">Enviar
+              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </button>
+            <p class="form-status" role="alert"></p>
+            <p class="form-note">Uso tus datos solo para responderte.</p>
+          </form>
+      </div>
     </div>
   </section>
 
 </main>
 
-<!-- PIE:INICIO -->
 <footer class="site-footer">
   <div class="container">
     <div class="foot-grid">
@@ -348,8 +251,8 @@
     </div>
   </div>
 </footer>
-<!-- PIE:FIN -->
 
 <script src="/site.js" defer></script>
+<script src="/tienda/tienda.js?v=1" defer></script>
 </body>
 </html>

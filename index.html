@@ -100,327 +100,173 @@
   ]
 }
 </script>
+<link rel="preload" href="/tienda/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/tienda/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/tienda/tienda.css?v=1" />
 </head>
-<body>
-<a class="skip-link" href="#main">Saltar al contenido</a>
+<body class="tienda">
+<a class="skip" href="#main">Saltar al contenido</a>
 
-<!-- NAV:INICIO -->
-<header class="site-header">
-  <div class="container nav">
-    <a class="nav-logo" href="/" aria-label="Fran Gallegos, inicio">Fran Gallegos</a>
-    <nav class="nav-links" id="navLinks" aria-label="Principal">
-      <a href="/servicios/">Servicios</a>
-      <a href="/trabajos/">Trabajos</a>
-      <a href="/sobre-mi/">Sobre mí</a>
-      <a href="/contacto/">Contacto</a>
-    </nav>
-    <a class="btn btn--neon btn--sm" href="/contacto/" data-cta="menu">Hablemos</a>
-    <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span></button>
-  </div>
+<header class="rotulo" aria-label="Fran Gallegos">
+  <a class="rotulo-nombre" href="/">Fran Gallegos</a>
+  <nav class="rotulo-nav" aria-label="Principal">
+    <a href="/servicios/">Servicios</a>
+    <a href="/trabajos/">Trabajos</a>
+    <a href="/sobre-mi/">Sobre mí</a>
+    <a class="rotulo-cta" href="#entra" data-cta="cabecera">Hablemos</a>
+  </nav>
 </header>
-<!-- NAV:FIN -->
 
 <main id="main">
 
-  <!-- ============= PORTADA ============= -->
-  <section class="hero on-navy" data-anim>
-    <div class="hero-bg" aria-hidden="true">
-      <span class="aurora aurora--teal"></span>
-      <span class="aurora aurora--neon"></span>
-      <span class="aurora aurora--sky"></span>
-      <div class="hero-grid"></div>
-    </div>
+  <!-- Fachada: persiana delante, escaparate detrás -->
+  <section class="fachada" aria-labelledby="titular">
+    <div class="fachada-marco">
 
-    <div class="container hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow">Marketing digital, automatizaciones e IA</p>
-        <h1><span class="line">Tu negocio no necesita otra campaña.</span> <span class="line">Necesita <em class="accent">un sistema</em>.</span></h1>
-        <p class="hero-sub">Soy Fran Gallegos. Diseño y pongo en marcha la captación, la web y las automatizaciones de tu negocio para que trabajen juntas. Tú decides hasta dónde llego: una pieza concreta o el sistema entero.</p>
-        <div class="hero-actions">
-          <a class="btn btn--neon" href="/contacto/" data-cta="portada">Quiero hablar contigo
-            <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-          </a>
-          <a class="link-arrow" href="/trabajos/" data-cta="portada_trabajos">Ver trabajos
-            <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-          </a>
+      <div class="escaparate" id="escaparate">
+        <div class="cristal">
+          <h2 class="vinilo">En el escaparate</h2>
+          <ul class="vitrina">
+            <li class="pieza">
+              <a href="https://panycome-landing.vercel.app/" target="_blank" rel="noopener noreferrer">
+                <span class="pieza-foto"><img src="/assets/trabajo-panycome.jpg" alt="Web de Pan&amp;Come en un móvil y un portátil" width="900" height="675" loading="lazy" decoding="async" /></span>
+                <span class="etiqueta">
+                  <strong>Pan&amp;Come</strong>
+                  <span>Comida casera para llevar · Churriana de la Vega</span>
+                  <span class="etiqueta-hecho">Web con llamada y WhatsApp a un toque</span>
+                </span>
+              </a>
+            </li>
+            <li class="pieza pieza--alta">
+              <a href="https://hedmon-barberia.vercel.app/" target="_blank" rel="noopener noreferrer">
+                <span class="pieza-foto"><img src="/assets/trabajo-hedmon.jpg" alt="Web de Hedmon Barbería" width="900" height="675" loading="lazy" decoding="async" /></span>
+                <span class="etiqueta">
+                  <strong>Hedmon Barbería</strong>
+                  <span>Barbería de caballero · Granada</span>
+                  <span class="etiqueta-hecho">Web con reserva directa</span>
+                </span>
+              </a>
+            </li>
+            <li class="pieza">
+              <a href="https://globalzinc.es" target="_blank" rel="noopener noreferrer">
+                <span class="pieza-foto"><img src="/assets/trabajo-globalzinc.jpg" alt="Web de GlobalZinc" width="900" height="855" loading="lazy" decoding="async" /></span>
+                <span class="etiqueta">
+                  <strong>GlobalZinc</strong>
+                  <span>Transformados metálicos · industria</span>
+                  <span class="etiqueta-hecho">Web corporativa con portfolio de proyectos</span>
+                </span>
+              </a>
+            </li>
+          </ul>
         </div>
-        <ul class="hero-notes">
-          <li>Trato directo conmigo</li>
-          <li>Máximo 5 marcas a la vez</li>
-          <li>España y Latam</li>
+      </div>
+
+      <div class="tambor" aria-hidden="true"></div>
+
+      <div class="persiana" id="persiana">
+        <div class="persiana-lamas" aria-hidden="true"></div>
+        <div class="persiana-contenido">
+          <h1 id="titular" class="pintado">
+            <span>Tu negocio no necesita</span>
+            <span>otra campaña.</span>
+            <span class="pintado-verde">Necesita un sistema.</span>
+          </h1>
+          <p class="persiana-texto">Soy Fran Gallegos. Monto la captación, la web y las automatizaciones de tu negocio para que trabajen juntas. Tú decides hasta dónde llego: una pieza o el sistema entero.</p>
+
+          <a class="neon" href="#entra" data-cta="portada">
+            <span class="neon-apagado" aria-hidden="true">Abierto</span>
+            <span class="neon-encendido">Hablemos</span>
+            <span class="neon-nota">Te contesto yo, no un equipo</span>
+          </a>
+
+          <dl class="placa" aria-label="Cómo atiendo">
+            <div><dt>Trato</dt><dd>directo conmigo</dd></div>
+            <div><dt>Marcas</dt><dd>máximo 5 a la vez</dd></div>
+            <div><dt>Zona</dt><dd>España y Latam</dd></div>
+          </dl>
+        </div>
+        <span class="persiana-tirador" aria-hidden="true"></span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Mostrador: tablero de letras -->
+  <section class="mostrador" aria-labelledby="t-mostrador">
+    <div class="ancho">
+      <div class="mostrador-cabeza">
+        <h2 id="t-mostrador" class="cartel">¿Qué te pasa?</h2>
+        <p>No hace falta que sepas qué servicio pedir. Toca la frase que más se parece a lo tuyo y me la llevas escrita.</p>
+      </div>
+
+      <div class="tablero">
+        <ul class="tablero-filas">
+          <li><a href="#entra" data-necesidad="No me llegan clientes nuevos de forma constante."><span class="t-frase">No me llegan clientes nuevos de forma constante</span><span class="t-serv">Marketing digital</span></a></li>
+          <li><a href="#entra" data-necesidad="Los anuncios me traen gente que no compra."><span class="t-frase">Los anuncios me traen gente que no compra</span><span class="t-serv">Marketing digital</span></a></li>
+          <li><a href="#entra" data-necesidad="Tengo clientes, pero no repiten."><span class="t-frase">Tengo clientes, pero no repiten</span><span class="t-serv">Marketing digital</span></a></li>
+          <li><a href="#entra" data-necesidad="Mi web no me trae contactos."><span class="t-frase">Mi web no me trae contactos</span><span class="t-serv">Webs y landings</span></a></li>
+          <li><a href="#entra" data-necesidad="Se me escapan contactos porque tardo en responder."><span class="t-frase">Se me escapan contactos porque tardo en responder</span><span class="t-serv">Automatizaciones e IA</span></a></li>
+          <li><a href="#entra" data-necesidad="Pierdo horas cada semana en tareas que se repiten."><span class="t-frase">Pierdo horas cada semana en tareas que se repiten</span><span class="t-serv">Automatizaciones e IA</span></a></li>
         </ul>
       </div>
 
-      <div class="flow" aria-hidden="true">
-        <div class="flow-head">
-          <span>Tu sistema</span>
-          <span class="flow-live"><i></i>En marcha</span>
+      <div class="servicios">
+        <div class="servicio">
+          <h3>Marketing digital</h3>
+          <p>Anuncios, páginas de captación y emails para que los clientes lleguen cada mes, no solo en rachas.</p>
+          <a class="vinilo-link" href="/servicios/#marketing-digital">Cómo lo hago</a>
         </div>
-        <div class="flow-steps">
-          <span class="flow-pulse"></span>
-
-          <div class="flow-step flow-step--1">
-            <span class="flow-node"></span>
-            <div class="flow-card">
-              <span class="flow-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></span>
-              <span><span class="flow-title">Anuncio</span><span class="flow-sub">Meta Ads y Google Ads</span></span>
-              <span class="flow-chip flow-chip--live"><i></i>Activo</span>
-            </div>
-          </div>
-
-          <div class="flow-step flow-step--2">
-            <span class="flow-node"></span>
-            <div class="flow-card">
-              <span class="flow-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg></span>
-              <span><span class="flow-title">Contacto nuevo</span><span class="flow-sub">Entra por tu web</span></span>
-              <span class="flow-chip flow-chip--pop">En tu CRM</span>
-            </div>
-          </div>
-
-          <div class="flow-step flow-step--3">
-            <span class="flow-node"></span>
-            <div class="flow-card">
-              <span class="flow-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
-              <span><span class="flow-title">Respuesta automática</span><span class="flow-sub flow-typing"><span class="dots"><i></i><i></i><i></i></span><span class="msg">«¿Te va bien una llamada?»</span></span></span>
-            </div>
-          </div>
-
-          <div class="flow-step flow-step--4">
-            <span class="flow-node"></span>
-            <div class="flow-card">
-              <span class="flow-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/></svg></span>
-              <span><span class="flow-title">Cita en tu agenda</span><span class="flow-sub">Llamada de 30 min</span></span>
-              <span class="flow-chip flow-chip--ok"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>Confirmada</span>
-            </div>
-          </div>
+        <div class="servicio">
+          <h3>Webs y landings</h3>
+          <p>Tu web, clara y rápida, pensada para que te encuentren y te escriban. Esta la he hecho yo.</p>
+          <a class="vinilo-link" href="/servicios/#webs-y-landings">Cómo lo hago</a>
         </div>
-        <div class="flow-foot">
-          <span>Web · CRM · Email · Agenda</span>
-          <span>Todo conectado</span>
+        <div class="servicio">
+          <h3>Automatizaciones e IA</h3>
+          <p>Tu web, tus contactos y tu agenda conectados, y la IA respondiendo, haciendo el seguimiento y avisándote.</p>
+          <a class="vinilo-link" href="/servicios/#automatizaciones-e-ia">Cómo lo hago</a>
         </div>
-      </div>
-      <p class="sr-only">Ejemplo del sistema: un anuncio trae un contacto nuevo a tu web, queda guardado en tu CRM, recibe una respuesta automática y reserva una cita en tu agenda.</p>
-    </div>
-  </section>
-
-  <!-- ============= SERVICIOS ============= -->
-  <section class="section" id="servicios">
-    <div class="container">
-      <div class="sec-head reveal">
-        <div>
-          <p class="eyebrow">Qué hago</p>
-          <h2 class="h2">Tres formas de ayudarte.</h2>
-        </div>
-        <p class="sec-note">Puedes empezar por una. Están pensadas para funcionar juntas.</p>
-      </div>
-
-      <div class="svc-grid">
-        <article class="svc-card reveal">
-          <div class="svc-art" aria-hidden="true">
-            <svg viewBox="0 0 480 270" fill="none" preserveAspectRatio="xMidYMid slice">
-              <rect width="480" height="270" fill="#001F3F"/>
-              <circle cx="410" cy="30" r="150" fill="#17A2B8" opacity=".16"/>
-              <rect x="52" y="54" width="150" height="162" rx="14" fill="#052B4D" stroke="#fff" stroke-opacity=".16"/>
-              <rect x="66" y="68" width="122" height="70" rx="8" fill="#17A2B8" opacity=".55"/>
-              <rect x="66" y="152" width="96" height="8" rx="4" fill="#fff" opacity=".9"/>
-              <rect x="66" y="168" width="64" height="8" rx="4" fill="#fff" opacity=".35"/>
-              <rect x="66" y="186" width="62" height="18" rx="9" fill="#39FF14"/>
-              <path d="M210 135C254 135 254 84 296 84M210 135H296M210 135C254 135 254 186 296 186" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
-              <rect x="300" y="66" width="130" height="36" rx="18" fill="#fff" fill-opacity=".06" stroke="#fff" stroke-opacity=".16"/>
-              <circle cx="319" cy="84" r="9" fill="#7FE3F2" opacity=".8"/>
-              <rect x="336" y="80" width="58" height="8" rx="4" fill="#fff" opacity=".45"/>
-              <rect x="300" y="117" width="130" height="36" rx="18" fill="#fff" fill-opacity=".06" stroke="#fff" stroke-opacity=".16"/>
-              <circle cx="319" cy="135" r="9" fill="#7FE3F2" opacity=".8"/>
-              <rect x="336" y="131" width="72" height="8" rx="4" fill="#fff" opacity=".45"/>
-              <rect x="300" y="168" width="130" height="36" rx="18" fill="#39FF14" fill-opacity=".1" stroke="#39FF14" stroke-opacity=".7"/>
-              <circle cx="319" cy="186" r="9" fill="#39FF14"/>
-              <rect x="336" y="182" width="50" height="8" rx="4" fill="#fff" opacity=".8"/>
-            </svg>
-          </div>
-          <div class="svc-body">
-            <span class="svc-kicker">Captación</span>
-            <h3>Marketing digital</h3>
-            <p>Anuncios, embudos y email para que los clientes lleguen de forma constante, sin depender de rachas ni de promociones.</p>
-            <div class="svc-tags"><span class="tag">Anuncios</span><span class="tag">Embudos</span><span class="tag">Email</span></div>
-            <a class="link-arrow" href="/servicios/#marketing-digital">Ver marketing digital
-              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </a>
-          </div>
-        </article>
-
-        <article class="svc-card reveal">
-          <div class="svc-art" aria-hidden="true">
-            <svg viewBox="0 0 480 270" fill="none" preserveAspectRatio="xMidYMid slice">
-              <rect width="480" height="270" fill="#001F3F"/>
-              <circle cx="60" cy="270" r="160" fill="#17A2B8" opacity=".16"/>
-              <rect x="56" y="44" width="304" height="194" rx="14" fill="#052B4D" stroke="#fff" stroke-opacity=".16"/>
-              <circle cx="76" cy="62" r="4" fill="#fff" opacity=".35"/><circle cx="90" cy="62" r="4" fill="#fff" opacity=".35"/><circle cx="104" cy="62" r="4" fill="#fff" opacity=".35"/>
-              <rect x="126" y="55" width="150" height="14" rx="7" fill="#fff" opacity=".08"/>
-              <path d="M56 80H360" stroke="#fff" stroke-opacity=".12"/>
-              <rect x="80" y="104" width="132" height="12" rx="6" fill="#fff" opacity=".92"/>
-              <rect x="80" y="124" width="96" height="12" rx="6" fill="#fff" opacity=".92"/>
-              <rect x="80" y="150" width="112" height="7" rx="3.5" fill="#fff" opacity=".3"/>
-              <rect x="80" y="164" width="84" height="7" rx="3.5" fill="#fff" opacity=".3"/>
-              <rect x="80" y="188" width="72" height="22" rx="11" fill="#39FF14"/>
-              <rect x="236" y="102" width="100" height="112" rx="10" fill="#17A2B8" opacity=".5"/>
-              <rect x="332" y="86" width="94" height="164" rx="16" fill="#00152C" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/>
-              <rect x="346" y="106" width="66" height="46" rx="6" fill="#17A2B8" opacity=".5"/>
-              <rect x="346" y="164" width="52" height="8" rx="4" fill="#fff" opacity=".9"/>
-              <rect x="346" y="180" width="40" height="6" rx="3" fill="#fff" opacity=".3"/>
-              <rect x="346" y="206" width="66" height="20" rx="10" fill="#39FF14"/>
-            </svg>
-          </div>
-          <div class="svc-body">
-            <span class="svc-kicker">Presencia</span>
-            <h3>Webs y landings</h3>
-            <p>Diseño y desarrollo la web de tu negocio: clara, rápida y preparada para que te encuentren y te escriban.</p>
-            <div class="svc-tags"><span class="tag">Diseño</span><span class="tag">Desarrollo</span><span class="tag">Google e IA</span></div>
-            <a class="link-arrow" href="/servicios/#webs-y-landings">Ver webs y landings
-              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </a>
-          </div>
-        </article>
-
-        <article class="svc-card reveal">
-          <div class="svc-art" aria-hidden="true">
-            <svg viewBox="0 0 480 270" fill="none" preserveAspectRatio="xMidYMid slice">
-              <rect width="480" height="270" fill="#001F3F"/>
-              <circle cx="240" cy="-30" r="180" fill="#17A2B8" opacity=".16"/>
-              <path d="M146 140H196M284 140H334" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
-              <circle cx="171" cy="140" r="5" fill="#39FF14"/><circle cx="309" cy="140" r="5" fill="#39FF14"/>
-              <rect x="66" y="100" width="80" height="80" rx="16" fill="#052B4D" stroke="#fff" stroke-opacity=".16"/>
-              <g stroke="#7FE3F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="92" y="124" width="28" height="32" rx="4"/><path d="M99 134h14M99 142h14M99 150h8"/></g>
-              <rect x="196" y="96" width="88" height="88" rx="18" fill="#39FF14" fill-opacity=".1" stroke="#39FF14" stroke-opacity=".75" stroke-width="1.5"/>
-              <path d="M244 118l-16 24h14l-2 16 16-24h-14l2-16z" stroke="#39FF14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="334" y="100" width="80" height="80" rx="16" fill="#052B4D" stroke="#fff" stroke-opacity=".16"/>
-              <g stroke="#7FE3F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="358" y="126" width="32" height="30" rx="4"/><path d="M366 121v8M382 121v8M358 136h32M367 146l4 4 8-8"/></g>
-              <path d="M240 44l4 11 11 4-11 4-4 11-4-11-11-4 11-4 4-11z" fill="#fff" opacity=".85"/>
-              <rect x="82" y="196" width="48" height="7" rx="3.5" fill="#fff" opacity=".3"/>
-              <rect x="212" y="200" width="56" height="7" rx="3.5" fill="#fff" opacity=".5"/>
-              <rect x="350" y="196" width="48" height="7" rx="3.5" fill="#fff" opacity=".3"/>
-            </svg>
-          </div>
-          <div class="svc-body">
-            <span class="svc-kicker">Operación</span>
-            <h3>Automatizaciones e IA</h3>
-            <p>Conecto tu web, tu CRM y tu agenda, y pongo la IA a hacer el trabajo repetitivo: responder, seguir y avisar.</p>
-            <div class="svc-tags"><span class="tag">CRM</span><span class="tag">Citas</span><span class="tag">Asistentes de IA</span></div>
-            <a class="link-arrow" href="/servicios/#automatizaciones-e-ia">Ver automatizaciones
-              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </a>
-          </div>
-        </article>
       </div>
     </div>
   </section>
 
-  <!-- ============= QUÉ NECESITAS RESOLVER ============= -->
-  <section class="section section--line">
-    <div class="container needs-layout">
-      <div class="needs-intro reveal">
-        <p class="eyebrow">Empieza por tu problema</p>
-        <h2 class="h2">¿Qué necesitas resolver?</h2>
-        <p>No hace falta que sepas qué servicio pedir. Dime qué te pasa.</p>
-      </div>
-      <ul class="needs reveal">
-        <li><a href="/servicios/#marketing-digital"><span class="need-q">«No me llegan clientes nuevos de forma constante.»</span><span class="need-go"><span>Marketing digital</span><i class="arrow-box"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></span></a></li>
-        <li><a href="/servicios/#marketing-digital"><span class="need-q">«Los anuncios me traen gente que no compra.»</span><span class="need-go"><span>Marketing digital</span><i class="arrow-box"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></span></a></li>
-        <li><a href="/servicios/#marketing-digital"><span class="need-q">«Tengo clientes, pero no repiten.»</span><span class="need-go"><span>Marketing digital</span><i class="arrow-box"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></span></a></li>
-        <li><a href="/servicios/#webs-y-landings"><span class="need-q">«Mi web no me trae contactos.»</span><span class="need-go"><span>Webs y landings</span><i class="arrow-box"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></span></a></li>
-        <li><a href="/servicios/#automatizaciones-e-ia"><span class="need-q">«Se me escapan contactos porque tardo en responder.»</span><span class="need-go"><span>Automatizaciones e IA</span><i class="arrow-box"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></span></a></li>
-        <li><a href="/servicios/#automatizaciones-e-ia"><span class="need-q">«Pierdo horas cada semana en tareas que se repiten.»</span><span class="need-go"><span>Automatizaciones e IA</span><i class="arrow-box"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></span></a></li>
-      </ul>
+  <!-- Libro de encargos -->
+  <section class="encargos" aria-labelledby="t-encargos">
+    <div class="ancho encargos-grid">
+      <h2 id="t-encargos" class="cartel cartel--oscuro">Otros encargos</h2>
+      <ol class="libro">
+        <li><a href="https://acerozinc.com" target="_blank" rel="noopener noreferrer"><span class="l-quien">AceroZinc</span><span class="l-sector">Industria</span><span class="l-que">Web, logo y catálogo de productos</span></a></li>
+        <li><a href="https://app-flota-jj.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="l-quien">JJ Wedding Cars</span><span class="l-sector">Bodas</span><span class="l-que">Web e identidad para alquiler de coches clásicos</span></a></li>
+      </ol>
+      <a class="vinilo-link vinilo-link--claro" href="/trabajos/">Todos los trabajos</a>
     </div>
   </section>
 
-  <!-- ============= TRABAJOS ============= -->
-  <section class="section section--line">
-    <div class="container">
-      <div class="sec-head reveal">
-        <div>
-          <p class="eyebrow">Trabajos</p>
-          <h2 class="h2">Sectores distintos, el mismo método.</h2>
-        </div>
-        <a class="link-arrow" href="/trabajos/">Ver todos los trabajos
-          <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-        </a>
-      </div>
-
-      <div class="work-grid">
-        <a class="work-card reveal" href="https://globalzinc.es" target="_blank" rel="noopener noreferrer">
-          <div class="work-media"><img src="/assets/trabajo-globalzinc.jpg" alt="Web de GlobalZinc" width="900" height="855" loading="lazy" decoding="async" /></div>
-          <div class="work-body">
-            <span class="work-kicker">Industria</span>
-            <h3>GlobalZinc</h3>
-            <p>Web corporativa con portfolio visual de proyectos industriales.</p>
-            <span class="link-arrow">Ver proyecto
-              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </span>
-          </div>
-        </a>
-        <a class="work-card reveal" href="https://acerozinc.com" target="_blank" rel="noopener noreferrer">
-          <div class="work-media"><img src="/assets/trabajo-acerozinc.jpg" alt="Web de AceroZinc" width="900" height="752" loading="lazy" decoding="async" /></div>
-          <div class="work-body">
-            <span class="work-kicker">Industria</span>
-            <h3>AceroZinc</h3>
-            <p>Diseño de web, logo corporativo y catálogo de productos.</p>
-            <span class="link-arrow">Ver proyecto
-              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </span>
-          </div>
-        </a>
-        <a class="work-card reveal" href="https://app-flota-jj.vercel.app/" target="_blank" rel="noopener noreferrer">
-          <div class="work-media work-media--entera"><img src="/assets/trabajo-jjweddingcars.jpg" alt="Web de JJ Wedding Cars" width="900" height="486" loading="lazy" decoding="async" /></div>
-          <div class="work-body">
-            <span class="work-kicker">Bodas</span>
-            <h3>JJ Wedding Cars</h3>
-            <p>Diseño web, identidad visual y marca para alquiler de coches clásicos.</p>
-            <span class="link-arrow">Ver proyecto
-              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </span>
-          </div>
-        </a>
+  <!-- Detrás del mostrador -->
+  <section class="detras" aria-labelledby="t-detras">
+    <div class="ancho detras-grid">
+      <figure class="detras-foto">
+        <img src="/assets/fran-gallegos-2026-10.jpg" alt="Fran Gallegos" width="1000" height="1250" loading="lazy" decoding="async" />
+      </figure>
+      <div class="detras-texto">
+        <h2 id="t-detras" class="cartel">Detrás del mostrador estoy yo</h2>
+        <p class="detras-grande">Pienso la estrategia y también la construyo.</p>
+        <p>Trabajo solo y con pocas marcas a la vez, para estar dentro de cada proyecto. La web, los anuncios y las automatizaciones los monto yo, y hablas siempre conmigo.</p>
+        <p class="detras-titulo">Máster en eCommerce y Marketing Digital (IEBS)</p>
+        <a class="vinilo-link" href="/sobre-mi/">Conóceme</a>
       </div>
     </div>
   </section>
 
-  <!-- ============= SOY FRAN ============= -->
-  <section class="section band on-navy" data-anim>
-    <div class="band-bg" aria-hidden="true">
-      <span class="aurora aurora--teal"></span>
-      <span class="aurora aurora--sky"></span>
-    </div>
-    <div class="container band-grid">
-      <div class="reveal">
-        <p class="eyebrow">Quién hay detrás</p>
-        <h2 class="h2">Soy Fran. Pienso la estrategia y también <em class="accent">la construyo</em>.</h2>
-        <p class="lead">Trabajo solo y con pocas marcas a la vez, para estar dentro de cada proyecto. La web, los anuncios y las automatizaciones los monto yo.</p>
-        <a class="link-arrow" href="/sobre-mi/">Conóceme
-          <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-        </a>
+  <!-- La puerta -->
+  <section class="puerta" id="entra" aria-labelledby="t-puerta">
+    <div class="ancho puerta-grid">
+      <div class="puerta-texto">
+        <h2 id="t-puerta" class="pintado pintado--puerta">Pasa y cuéntame</h2>
+        <p>Leo cada mensaje y te respondo yo. Si lo prefieres, escríbeme por WhatsApp.</p>
+        <a class="wa" href="https://wa.me/34613832708?text=Hola%20Fran%2C%20vengo%20de%20tu%20web.%20Quiero%20contarte%20lo%20que%20necesita%20mi%20negocio." target="_blank" rel="noopener noreferrer" data-cta="contacto_whatsapp">WhatsApp · +34 613 83 27 08</a>
       </div>
-      <ul class="facts reveal">
-        <li><strong>Máximo 5 marcas a la vez</strong><span>Hablas siempre conmigo.</span></li>
-        <li><strong>Máster en eCommerce y Marketing Digital</strong><span>IEBS</span></li>
-        <li><strong>Certificación Growth Partner</strong><span>Captación, conversión y retención.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ============= CONTACTO ============= -->
-  <section class="section" id="contacto">
-    <div class="container">
-      <div class="sec-head reveal">
-        <div>
-          <p class="eyebrow">Contacto</p>
-          <h2 class="h2">Cuéntame qué necesitas.</h2>
-        </div>
-        <p class="sec-note">Leo cada mensaje y te respondo yo.</p>
-      </div>
-
-      <!-- CONTACTO:INICIO -->
-      <div class="contact-grid">
-        <div class="form-card reveal">
+      <div class="puerta-hoja">
           <form class="form" data-contact-form novalidate>
             <div class="field">
               <label for="f-nombre">Nombre</label>
@@ -454,30 +300,12 @@
             <p class="form-status" role="alert"></p>
             <p class="form-note">Uso tus datos solo para responderte.</p>
           </form>
-        </div>
-
-        <div class="contact-aside">
-          <a class="aside-card reveal" href="https://wa.me/34613832708?text=Hola%20Fran%2C%20vengo%20de%20tu%20web.%20Quiero%20contarte%20lo%20que%20necesita%20mi%20negocio." target="_blank" rel="noopener noreferrer" data-cta="contacto_whatsapp">
-            <span class="aside-top"><strong>Escríbeme por WhatsApp</strong><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            <span>+34 613 83 27 08</span>
-          </a>
-          <a class="aside-card reveal" href="/salud-bienestar/?ir=agenda#agenda" data-cta="contacto_llamada">
-            <span class="aside-top"><strong>Reserva una llamada</strong><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            <span>30 minutos, sin presentación comercial.</span>
-          </a>
-          <a class="aside-card reveal" href="mailto:frangallegosgp@gmail.com" data-cta="contacto_email">
-            <span class="aside-top"><strong>Email</strong><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-            <span>frangallegosgp@gmail.com</span>
-          </a>
-        </div>
       </div>
-      <!-- CONTACTO:FIN -->
     </div>
   </section>
 
 </main>
 
-<!-- PIE:INICIO -->
 <footer class="site-footer">
   <div class="container">
     <div class="foot-grid">
@@ -521,8 +349,8 @@
     </div>
   </div>
 </footer>
-<!-- PIE:FIN -->
 
 <script src="/site.js" defer></script>
+<script src="/tienda/tienda.js?v=1" defer></script>
 </body>
 </html>
