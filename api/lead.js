@@ -77,12 +77,26 @@ module.exports = async function handler(req, res) {
   }
 
   const limpio = (v) => String(v || '').trim().slice(0, 200);
+
+  // Recursos descargables (kit de recompra). El nicho y el consentimiento llegan
+  // como etiquetas: «entregar-kit» dispara en GHL el email con el PDF (el flujo la
+  // quita al terminar, para que una segunda descarga vuelva a dispararlo) y
+  // «marketing-ok» solo se pone si la persona marco la casilla opcional, que es la
+  // condicion para meterla en la secuencia de emails.
+  const esKit = limpio(datos.source) === 'lm-kit-recompra';
+  const NICHOS = { joyeria: 'nicho-joyeria', salud: 'nicho-salud', otro: 'nicho-otro' };
+  const nicho = NICHOS[limpio(datos.nicho)] ? limpio(datos.nicho) : 'otro';
+  const conMarketing = limpio(datos.marketing) === 'si';
+  const etiquetasKit = esKit
+    ? ['lm-kit-recompra', NICHOS[nicho], 'entregar-kit'].concat(conMarketing ? ['marketing-ok'] : [])
+    : [];
+
   const cuerpo = {
     locationId,
     firstName: nombre,
     email,
     source: limpio(datos.source) || 'web-frangallegosr',
-    tags: limpio(datos.source) === 'web-contacto' ? ['lead-web', 'contacto-web'] : ['lead-web'],
+    tags: limpio(datos.source) === 'web-contacto' ? ['lead-web', 'contacto-web'] : ['lead-web'].concat(etiquetasKit),
     customFields: [],
     // Los UTM van en las notas del contacto: asi se ve el origen sin crear campos a mano.
     companyName: undefined
@@ -170,6 +184,42 @@ module.exports = async function handler(req, res) {
         if (!rt.ok) console.error('El CRM no puso la etiqueta de aviso:', rt.status);
       } catch (e) {
         console.error('No se pudo poner la etiqueta de aviso:', e && e.message);
+      }
+    }
+
+    // Kit: las etiquetas se ponen tambien aparte, porque si el contacto ya existia
+    // el CRM no aplica las del alta y el email con el PDF no saldria. Queda una nota
+    // con el consentimiento y la fecha, como prueba para el RGPD. Si esto falla no
+    // hay entrega, asi que se responde con error y la web pide repetirlo.
+    if (esKit) {
+      if (!contactoId) {
+        console.error('Kit: el CRM no devolvio el id del contacto');
+        return res.status(502).json({ ok: false, error: 'no se pudo preparar la entrega' });
+      }
+      const rk = await fetch(API + encodeURIComponent(contactoId) + '/tags', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + token, Version: VERSION, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tags: etiquetasKit })
+      });
+      if (!rk.ok) {
+        console.error('Kit: el CRM no puso las etiquetas:', rk.status);
+        return res.status(502).json({ ok: false, error: 'no se pudo preparar la entrega' });
+      }
+      try {
+        const notaKit = [
+          'Descargo el Kit de recompra desde ' + (limpio(datos.pagina) || '/') + ' el ' + new Date().toISOString() + '.',
+          'Negocio: ' + nicho + '.',
+          'Consentimiento para emails de marketing: ' + (conMarketing ? 'SI (casilla marcada)' : 'NO') + '.',
+          origen ? 'Origen: ' + origen : ''
+        ].filter(Boolean).join('\n');
+        const rn = await fetch(API + encodeURIComponent(contactoId) + '/notes', {
+          method: 'POST',
+          headers: { Authorization: 'Bearer ' + token, Version: VERSION, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ body: notaKit })
+        });
+        if (!rn.ok) console.error('Kit: el CRM no guardo la nota de consentimiento:', rn.status);
+      } catch (e) {
+        console.error('Kit: no se pudo guardar la nota de consentimiento:', e && e.message);
       }
     }
 

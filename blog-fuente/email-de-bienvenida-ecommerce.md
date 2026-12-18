@@ -5,6 +5,7 @@ metaTitle: Email de Bienvenida Ecommerce: Secuencia de 3 Correos
 metaDescription: Cómo montar una secuencia de bienvenida para tu tienda online: qué enviar en cada uno de los 3 correos, cuándo y cómo medir si funciona.
 fecha: 2026-12-18
 portadaAlt: Sobre violeta en 3D del que salen tres tarjetas numeradas, junto al titular Email de bienvenida: la secuencia de 3 correos
+recurso: kit-de-recompra
 ---
 
 **Un email de bienvenida es el primer correo automático que recibe alguien al suscribirse a tu tienda online.** Lo ideal no es uno solo, sino una secuencia corta de tres correos en la primera semana: el primero entrega lo prometido, el segundo cuenta quién eres y por qué comprarte, y el tercero ayuda a dar el paso a la primera compra. Es uno de los automatismos más sencillos de montar y de los que más trabajan solos.

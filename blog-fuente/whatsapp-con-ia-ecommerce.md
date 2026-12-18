@@ -5,6 +5,7 @@ metaTitle: WhatsApp con IA para Ecommerce: Qué Hace y Cuándo Compensa
 metaDescription: Qué puede hacer un agente de WhatsApp con IA en una tienda online, qué necesitas para montarlo, cuánto cuesta en líneas generales y cuándo merece la pena.
 fecha: 2026-12-18
 portadaAlt: Móvil en 3D con burbujas de chat verdes y blancas y una esfera violeta que representa la IA, junto al titular WhatsApp con IA para tu tienda online
+recurso: kit-de-recompra
 ---
 
 **Un agente de WhatsApp con IA es un asistente que responde a tus clientes por WhatsApp de forma automática, entendiendo lo que escriben y contestando con la información de tu tienda.** Puede resolver dudas de producto, decir en qué estado está un pedido, ayudar a elegir y pasar la conversación a una persona cuando hace falta. Merece la pena cuando WhatsApp ya es un canal por el que te escriben con frecuencia y las preguntas se repiten; si apenas recibes mensajes, todavía no.

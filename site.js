@@ -540,4 +540,89 @@
         });
     });
   })();
+  /* ============= Formulario de recursos descargables (kit de recompra) ============= */
+  (function () {
+    var form = doc.querySelector('[data-kit-form]');
+    if (!form) return;
+    var estado = form.querySelector('.form-status');
+    var boton = form.querySelector('button[type="submit"]');
+    var textoBoton = boton ? boton.innerHTML : '';
+    var emailValido = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); };
+
+    var reglas = [
+      { campo: 'first_name', ok: function (v) { return v.trim().length > 0; } },
+      { campo: 'email', ok: function (v) { return emailValido(v.trim()); } },
+      { campo: 'nicho', ok: function (v) { return v !== ''; } },
+      { campo: 'privacidad', ok: function (v, el) { return el.checked; } }
+    ];
+
+    function marcar(el, valido) {
+      var err = doc.getElementById(el.getAttribute('aria-describedby'));
+      el.setAttribute('aria-invalid', valido ? 'false' : 'true');
+      if (err) err.hidden = valido;
+    }
+
+    reglas.forEach(function (r) {
+      var el = form.elements[r.campo];
+      if (!el) return;
+      el.addEventListener(el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input', function () {
+        if (el.getAttribute('aria-invalid') === 'true' && r.ok(el.value, el)) marcar(el, true);
+      });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (estado) estado.textContent = '';
+      var primero = null;
+      reglas.forEach(function (r) {
+        var el = form.elements[r.campo];
+        if (!el) return;
+        var valido = r.ok(el.value, el);
+        marcar(el, valido);
+        if (!valido && !primero) primero = el;
+      });
+      if (primero) { primero.focus(); return; }
+
+      var datos = {
+        first_name: form.elements.first_name.value.trim(),
+        email: form.elements.email.value.trim(),
+        nicho: form.elements.nicho.value,
+        marketing: form.elements.marketing && form.elements.marketing.checked ? 'si' : 'no',
+        web: form.elements.web ? form.elements.web.value : '',
+        source: 'lm-kit-recompra',
+        pagina: location.pathname
+      };
+      var origen = leerOrigen();
+      Object.keys(origen).forEach(function (k) { datos[k] = origen[k]; });
+
+      form.classList.add('is-sending');
+      if (boton) boton.textContent = 'Enviando…';
+
+      fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(datos)
+      })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('estado ' + r.status)); })
+        .then(function (res) {
+          if (!res || !res.ok) throw new Error('respuesta no válida');
+          trackEvent('generate_lead', { form: 'kit_recompra', pagina: location.pathname });
+          var hecho = doc.createElement('div');
+          hecho.className = 'form-done';
+          hecho.setAttribute('role', 'status');
+          hecho.tabIndex = -1;
+          hecho.innerHTML =
+            '<span class="tick" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>' +
+            '<h3>Te lo he enviado a tu correo.</h3><p>Si en 5 minutos no lo ves, mira en promociones o en spam.</p>' +
+            '<p>¿Prefieres verlo conmigo? <a href="/salud-bienestar/?ir=agenda#agenda" data-cta="kit_llamada">Reserva una llamada de 30 minutos</a>.</p>';
+          form.replaceWith(hecho);
+          hecho.focus();
+        })
+        .catch(function () {
+          form.classList.remove('is-sending');
+          if (boton) boton.innerHTML = textoBoton;
+          if (estado) estado.textContent = 'No se ha podido enviar. Inténtalo de nuevo o escríbeme por WhatsApp.';
+        });
+    });
+  })();
 })();
