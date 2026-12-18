@@ -58,6 +58,20 @@ function aHtml(cuerpo, archivo) {
       salida.push(`<ul>\n${lineas.map((l) => `  <li>${enLinea(l.slice(2))}</li>`).join('\n')}\n</ul>`);
     } else if (lineas.every((l) => /^\d+\. /.test(l))) {
       salida.push(`<ol>\n${lineas.map((l) => `  <li>${enLinea(l.replace(/^\d+\. /, ''))}</li>`).join('\n')}\n</ol>`);
+    } else if (lineas.every((l) => l.startsWith('|'))) {
+      const celdas = (l) => l.replace(/^\|/, '').replace(/\|\s*$/, '').split('|').map((c) => enLinea(c.trim()));
+      const filas = lineas.filter((l) => !/^\|[\s|:-]+\|?\s*$/.test(l));
+      const [cab, ...cuerpoTabla] = filas;
+      salida.push(`<div class="tabla"><table>\n<thead><tr>${celdas(cab).map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead>\n<tbody>\n${cuerpoTabla.map((f) => `<tr>${celdas(f).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('\n')}\n</tbody>\n</table></div>`);
+    } else if (lineas.every((l) => l.startsWith('>'))) {
+      const partesCita = lineas.map((l) => l.replace(/^> ?/, '')).join('\n').split(/\n[ \t]*\n/).map((g) => g.trim()).filter(Boolean);
+      const interior = partesCita.map((g) => {
+        const ls = g.split('\n');
+        return ls.every((l) => /^\d+\. /.test(l))
+          ? `<ol>${ls.map((l) => `<li>${enLinea(l.replace(/^\d+\. /, ''))}</li>`).join('')}</ol>`
+          : `<p>${enLinea(ls.join(' '))}</p>`;
+      });
+      salida.push(`<blockquote>\n${interior.join('\n')}\n</blockquote>`);
     } else if (lineas.some((l) => /^(#|- |\d+\. )/.test(l))) {
       errores.push(`${archivo}: bloque no reconocido (separa títulos y listas con una línea en blanco; no uses "#"): ${lineas[0].slice(0, 60)}`);
     } else {
@@ -65,6 +79,17 @@ function aHtml(cuerpo, archivo) {
     }
   }
   return salida.join('\n');
+}
+
+/* Preguntas de la sección «## Preguntas frecuentes» (### pregunta + párrafos) para el schema FAQPage. */
+function preguntasFrecuentes(cuerpo) {
+  const m = cuerpo.match(/\n## Preguntas frecuentes\n([\s\S]*?)(?=\n## |$)/);
+  if (!m) return [];
+  const limpio = (t) => t.replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1').replace(/\*\*?([^*]+)\*\*?/g, '$1').replace(/\s+/g, ' ').trim();
+  return m[1].split(/\n### /).slice(1).map((trozo) => {
+    const [pregunta, ...resto] = trozo.split('\n');
+    return { pregunta: limpio(pregunta), respuesta: limpio(resto.join(' ')) };
+  }).filter((p) => p.pregunta && p.respuesta);
 }
 
 /* ---------- Artículos ---------- */
@@ -92,6 +117,7 @@ function leerArticulo(archivo) {
   if (datos.metaDescription.length > 160) avisos.push(`${ruta}: metaDescription de ${datos.metaDescription.length} caracteres (objetivo: 155)`);
 
   const html = aHtml(partes[2], ruta);
+  const faq = preguntasFrecuentes(partes[2]);
   const aServicios = (html.match(/<a href="\/(servicios|contacto)\/[^"]*"/g) || []).length;
   if (aServicios === 0) errores.push(`${ruta}: falta al menos un enlace a /servicios/ o /contacto/`);
   if (aServicios > 2) avisos.push(`${ruta}: ${aServicios} enlaces a servicios o contacto (objetivo: 1 o 2)`);
@@ -102,6 +128,7 @@ function leerArticulo(archivo) {
     ...datos,
     slug,
     html,
+    faq,
     url: `${BLOG_URL}${slug}/`,
     modificado: datos.actualizado || datos.fecha,
     portada: extension ? `/blog/img/${slug}.${extension}` : null
@@ -219,7 +246,12 @@ function paginaArticulo(a) {
         publisher: AUTOR,
         isPartOf: { '@type': 'Blog', '@id': `${BLOG_URL}#blog`, name: 'Blog de Fran Gallegos', url: BLOG_URL }
       },
-      migas(['Blog', BLOG_URL], [a.titulo, a.url])
+      migas(['Blog', BLOG_URL], [a.titulo, a.url]),
+      ...(a.faq.length ? [{
+        '@type': 'FAQPage',
+        '@id': `${a.url}#preguntas`,
+        mainEntity: a.faq.map((p) => ({ '@type': 'Question', name: p.pregunta, acceptedAnswer: { '@type': 'Answer', text: p.respuesta } }))
+      }] : [])
     ],
     principal: `  <article>
     <header class="frente">
