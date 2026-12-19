@@ -72,10 +72,47 @@
   color: var(--neon); border: 2px solid var(--neon); padding: .35rem .9rem; border-radius: 6px;
 }
 .rotulo-nav .rotulo-cta:hover { background: var(--neon); color: var(--noche); text-decoration: none; }
+.rotulo-toggle { display: none; }
 @media (max-width: 640px) {
   .rotulo { flex-wrap: wrap; row-gap: .5rem; }
   .rotulo-nav { width: 100%; justify-content: space-between; }
+
+  /* Hamburguesa (la clase la pone tienda.js) */
+  .con-menu .rotulo-toggle {
+    display: flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; margin-right: -.6rem; padding: 0;
+    background: transparent; border: 0; cursor: pointer;
+  }
+  .rotulo-toggle span, .rotulo-toggle span::before, .rotulo-toggle span::after {
+    display: block; width: 24px; height: 3px; border-radius: 2px; background: var(--yeso);
+  }
+  .rotulo-toggle span { position: relative; }
+  .rotulo-toggle span::before, .rotulo-toggle span::after { content: ""; position: absolute; left: 0; top: 0; }
+  .rotulo-toggle span::before { transform: translateY(-8px); }
+  .rotulo-toggle span::after { transform: translateY(8px); }
+  .menu-abierto .rotulo-toggle span { background: transparent; }
+  .menu-abierto .rotulo-toggle span::before { transform: rotate(45deg); }
+  .menu-abierto .rotulo-toggle span::after { transform: rotate(-45deg); }
+
+  .con-menu .rotulo-nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    padding: .5rem clamp(1.25rem, 3vw, 2.5rem) 1.25rem;
+    background: var(--noche); border-bottom: 3px solid var(--kraft);
+  }
+  .con-menu.menu-abierto .rotulo-nav { display: flex; }
+  .con-menu .rotulo-nav a { padding: .9rem 0; font-size: 1.1rem; }
+  .con-menu .rotulo-nav .rotulo-cta { margin-top: .5rem; padding: .7rem; font-size: 1.35rem; text-align: center; }
 }
+
+/* ---------- WhatsApp flotante ---------- */
+.wa-flotante {
+  position: fixed; right: 16px; bottom: 16px; z-index: 45;
+  width: 54px; height: 54px; border-radius: 50%; background: #25D366;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+.wa-flotante svg { width: 29px; height: 29px; fill: #fff; }
 
 /* ---------- Fachada ---------- */
 .fachada { position: relative; background: var(--noche); }
