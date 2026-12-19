@@ -87,6 +87,7 @@ module.exports = async function handler(req, res) {
   //   marketing-ok      general: acepto emails de marketing (la quita el flujo de baja)
   // Recurso nuevo = anadir su slug aqui (y crear las etiquetas y flujos en GHL).
   const RECURSOS = {
+    'plantillas-whatsapp': 'las Plantillas de WhatsApp',
     'checklist-web': 'el checklist Tu web en 10 puntos',
     'diccionario-ia': 'el Diccionario de IA',
     'diccionario-marketing': 'el Diccionario de marketing',
