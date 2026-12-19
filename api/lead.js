@@ -88,7 +88,8 @@ module.exports = async function handler(req, res) {
   // Recurso nuevo = anadir su slug aqui (y crear las etiquetas y flujos en GHL).
   const RECURSOS = {
     'kit-recompra': 'el Kit de recompra',
-    'prompts-negocio': 'Prompts para tu negocio'
+    'prompts-negocio': 'Prompts para tu negocio',
+    'test-automatizar': 'el test ¿Qué puedo automatizar?'
   };
   const fuente = limpio(datos.source);
   const slugRecurso = fuente.startsWith('lm-') ? fuente.slice(3) : '';
