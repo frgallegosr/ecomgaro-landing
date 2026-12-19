@@ -87,7 +87,8 @@ module.exports = async function handler(req, res) {
   //   marketing-ok      general: acepto emails de marketing (la quita el flujo de baja)
   // Recurso nuevo = anadir su slug aqui (y crear las etiquetas y flujos en GHL).
   const RECURSOS = {
-    'kit-recompra': 'el Kit de recompra'
+    'kit-recompra': 'el Kit de recompra',
+    'prompts-negocio': 'Prompts para tu negocio'
   };
   const fuente = limpio(datos.source);
   const slugRecurso = fuente.startsWith('lm-') ? fuente.slice(3) : '';
@@ -95,7 +96,10 @@ module.exports = async function handler(req, res) {
   if (fuente.startsWith('lm-') && !esRecurso) {
     return res.status(400).json({ ok: false, error: 'recurso desconocido' });
   }
-  const NICHOS = { joyeria: 'nicho-joyeria', salud: 'nicho-salud', otro: 'nicho-otro' };
+  const NICHOS = {
+    joyeria: 'nicho-joyeria', salud: 'nicho-salud', tienda: 'nicho-tienda',
+    centro: 'nicho-centro', servicios: 'nicho-servicios', otro: 'nicho-otro'
+  };
   const nicho = NICHOS[limpio(datos.nicho)] ? limpio(datos.nicho) : 'otro';
   const conMarketing = limpio(datos.marketing) === 'si';
   const etiquetasRecurso = esRecurso
