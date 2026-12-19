@@ -540,10 +540,13 @@
         });
     });
   })();
-  /* ============= Formulario de recursos descargables (kit de recompra) ============= */
+  /* ============= Formulario de recursos descargables (lead magnets) ============= */
+  // Uno para todos: cada pagina de recurso lleva <form data-recurso-form data-recurso="<slug>">.
+  // El slug es el mismo que el de las etiquetas de GHL (lm-<slug>, entregar-<slug>...).
   (function () {
-    var form = doc.querySelector('[data-kit-form]');
+    var form = doc.querySelector('[data-recurso-form]');
     if (!form) return;
+    var recurso = form.getAttribute('data-recurso') || '';
     var estado = form.querySelector('.form-status');
     var boton = form.querySelector('button[type="submit"]');
     var textoBoton = boton ? boton.innerHTML : '';
@@ -589,7 +592,7 @@
         nicho: form.elements.nicho.value,
         marketing: form.elements.marketing && form.elements.marketing.checked ? 'si' : 'no',
         web: form.elements.web ? form.elements.web.value : '',
-        source: 'lm-kit-recompra',
+        source: 'lm-' + recurso,
         pagina: location.pathname
       };
       var origen = leerOrigen();
@@ -606,7 +609,7 @@
         .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('estado ' + r.status)); })
         .then(function (res) {
           if (!res || !res.ok) throw new Error('respuesta no válida');
-          trackEvent('generate_lead', { form: 'kit_recompra', pagina: location.pathname });
+          trackEvent('generate_lead', { form: 'lm_' + recurso.replace(/-/g, '_'), pagina: location.pathname });
           var hecho = doc.createElement('div');
           hecho.className = 'form-done';
           hecho.setAttribute('role', 'status');
@@ -614,7 +617,7 @@
           hecho.innerHTML =
             '<span class="tick" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>' +
             '<h3>Te lo he enviado a tu correo.</h3><p>Si en 5 minutos no lo ves, mira en promociones o en spam.</p>' +
-            '<p>¿Prefieres verlo conmigo? <a href="/salud-bienestar/?ir=agenda#agenda" data-cta="kit_llamada">Reserva una llamada de 30 minutos</a>.</p>';
+            '<p>¿Prefieres verlo conmigo? <a href="/salud-bienestar/?ir=agenda#agenda" data-cta="lm_llamada">Reserva una llamada de 30 minutos</a>.</p>';
           form.replaceWith(hecho);
           hecho.focus();
         })

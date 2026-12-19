@@ -78,17 +78,29 @@ module.exports = async function handler(req, res) {
 
   const limpio = (v) => String(v || '').trim().slice(0, 200);
 
-  // Recursos descargables (kit de recompra). El nicho y el consentimiento llegan
-  // como etiquetas: «entregar-kit» dispara en GHL el email con el PDF (el flujo la
-  // quita al terminar, para que una segunda descarga vuelva a dispararlo) y
-  // «marketing-ok» solo se pone si la persona marco la casilla opcional, que es la
-  // condicion para meterla en la secuencia de emails.
-  const esKit = limpio(datos.source) === 'lm-kit-recompra';
+  // Recursos descargables (lead magnets). Cada recurso tiene un slug y sus
+  // propias etiquetas en GHL, asi un recurso nuevo no dispara los flujos de otro:
+  //   lm-<slug>         descargo ese recurso (se queda para siempre)
+  //   entregar-<slug>   dispara el email con el enlace; el flujo la quita al terminar,
+  //                     para que una segunda descarga vuelva a dispararlo
+  //   secuencia-<slug>  solo si marco la casilla opcional: dispara la secuencia de ese recurso
+  //   marketing-ok      general: acepto emails de marketing (la quita el flujo de baja)
+  // Recurso nuevo = anadir su slug aqui (y crear las etiquetas y flujos en GHL).
+  const RECURSOS = {
+    'kit-recompra': 'el Kit de recompra'
+  };
+  const fuente = limpio(datos.source);
+  const slugRecurso = fuente.startsWith('lm-') ? fuente.slice(3) : '';
+  const esRecurso = Object.prototype.hasOwnProperty.call(RECURSOS, slugRecurso);
+  if (fuente.startsWith('lm-') && !esRecurso) {
+    return res.status(400).json({ ok: false, error: 'recurso desconocido' });
+  }
   const NICHOS = { joyeria: 'nicho-joyeria', salud: 'nicho-salud', otro: 'nicho-otro' };
   const nicho = NICHOS[limpio(datos.nicho)] ? limpio(datos.nicho) : 'otro';
   const conMarketing = limpio(datos.marketing) === 'si';
-  const etiquetasKit = esKit
-    ? ['lm-kit-recompra', NICHOS[nicho], 'entregar-kit'].concat(conMarketing ? ['marketing-ok'] : [])
+  const etiquetasRecurso = esRecurso
+    ? ['lm-' + slugRecurso, NICHOS[nicho], 'entregar-' + slugRecurso]
+        .concat(conMarketing ? ['marketing-ok', 'secuencia-' + slugRecurso] : [])
     : [];
 
   const cuerpo = {
@@ -96,7 +108,7 @@ module.exports = async function handler(req, res) {
     firstName: nombre,
     email,
     source: limpio(datos.source) || 'web-frangallegosr',
-    tags: limpio(datos.source) === 'web-contacto' ? ['lead-web', 'contacto-web'] : ['lead-web'].concat(etiquetasKit),
+    tags: limpio(datos.source) === 'web-contacto' ? ['lead-web', 'contacto-web'] : ['lead-web'].concat(etiquetasRecurso),
     customFields: [],
     // Los UTM van en las notas del contacto: asi se ve el origen sin crear campos a mano.
     companyName: undefined
@@ -187,27 +199,27 @@ module.exports = async function handler(req, res) {
       }
     }
 
-    // Kit: las etiquetas se ponen tambien aparte, porque si el contacto ya existia
+    // Recurso: las etiquetas se ponen tambien aparte, porque si el contacto ya existia
     // el CRM no aplica las del alta y el email con el PDF no saldria. Queda una nota
     // con el consentimiento y la fecha, como prueba para el RGPD. Si esto falla no
     // hay entrega, asi que se responde con error y la web pide repetirlo.
-    if (esKit) {
+    if (esRecurso) {
       if (!contactoId) {
-        console.error('Kit: el CRM no devolvio el id del contacto');
+        console.error('Recurso ' + slugRecurso + ': el CRM no devolvio el id del contacto');
         return res.status(502).json({ ok: false, error: 'no se pudo preparar la entrega' });
       }
       const rk = await fetch(API + encodeURIComponent(contactoId) + '/tags', {
         method: 'POST',
         headers: { Authorization: 'Bearer ' + token, Version: VERSION, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ tags: etiquetasKit })
+        body: JSON.stringify({ tags: etiquetasRecurso })
       });
       if (!rk.ok) {
-        console.error('Kit: el CRM no puso las etiquetas:', rk.status);
+        console.error('Recurso ' + slugRecurso + ': el CRM no puso las etiquetas:', rk.status);
         return res.status(502).json({ ok: false, error: 'no se pudo preparar la entrega' });
       }
       try {
-        const notaKit = [
-          'Descargo el Kit de recompra desde ' + (limpio(datos.pagina) || '/') + ' el ' + new Date().toISOString() + '.',
+        const notaRecurso = [
+          'Descargo ' + RECURSOS[slugRecurso] + ' desde ' + (limpio(datos.pagina) || '/') + ' el ' + new Date().toISOString() + '.',
           'Negocio: ' + nicho + '.',
           'Consentimiento para emails de marketing: ' + (conMarketing ? 'SI (casilla marcada)' : 'NO') + '.',
           origen ? 'Origen: ' + origen : ''
@@ -215,11 +227,11 @@ module.exports = async function handler(req, res) {
         const rn = await fetch(API + encodeURIComponent(contactoId) + '/notes', {
           method: 'POST',
           headers: { Authorization: 'Bearer ' + token, Version: VERSION, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ body: notaKit })
+          body: JSON.stringify({ body: notaRecurso })
         });
-        if (!rn.ok) console.error('Kit: el CRM no guardo la nota de consentimiento:', rn.status);
+        if (!rn.ok) console.error('Recurso ' + slugRecurso + ': el CRM no guardo la nota de consentimiento:', rn.status);
       } catch (e) {
-        console.error('Kit: no se pudo guardar la nota de consentimiento:', e && e.message);
+        console.error('Recurso ' + slugRecurso + ': no se pudo guardar la nota de consentimiento:', e && e.message);
       }
     }
 

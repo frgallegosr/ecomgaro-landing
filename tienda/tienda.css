@@ -529,3 +529,6 @@
 .tienda .pintado--post span, .tienda .pintado--blog span { display: inline; }
 .tienda .check { align-items: center; }
 .tienda .check input { margin: 0; }
+/* Biblioteca de recursos (/recursos/): tarjetas en rejilla, una por recurso */
+.biblioteca { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); padding: 2rem 0 3rem; }
+.biblioteca .biblioteca-ir { color: var(--chapa); font-weight: 700; margin-top: .4rem; }
