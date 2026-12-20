@@ -532,3 +532,33 @@
 /* Biblioteca de recursos (/recursos/): tarjetas en rejilla, una por recurso */
 .biblioteca { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); padding: 2rem 0 3rem; }
 .biblioteca .biblioteca-ir { color: var(--chapa); font-weight: 700; margin-top: .4rem; }
+
+/* ---------- Calculadoras (/recursos/) ---------- */
+.calc-grid { align-items: stretch; }
+.calc-hoja::before { content: "Tus números"; }
+.calc-form { gap: .9rem !important; }
+.calc-campo label { display: block; margin-bottom: .35rem; }
+.calc-entrada { display: flex; align-items: center; gap: .5rem; }
+.tienda .calc-entrada input[type="number"] {
+  flex: 1; min-width: 0; background: #FBFAF7; border: 2px solid #B9B0A0; border-radius: 6px; color: var(--tinta);
+  font-family: var(--texto); font-size: 1.15rem; font-weight: 600; padding: .6rem .8rem;
+}
+.tienda .calc-entrada input[type="number"]:focus { border-color: var(--vinilo); outline: none; box-shadow: 0 0 0 3px rgba(14, 111, 128, .25); }
+.calc-entrada span { min-width: 4.2rem; color: var(--tinta-2); font-weight: 600; }
+.calc-ayuda { margin: .3rem 0 0; font-size: .88rem; color: var(--tinta-2); line-height: 1.4; }
+.calc-panel {
+  border: 2px solid var(--neon-apagado); border-radius: 10px; padding: clamp(1.4rem, 3vw, 2.2rem);
+  display: grid; gap: .9rem; align-content: start; background: rgba(255, 255, 255, .03);
+}
+.calc-panel-t { font-family: var(--rotulo); font-weight: 800; text-transform: uppercase; letter-spacing: .1em; font-size: 1rem; color: #8FA3BA; margin: 0; }
+.calc-res { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid rgba(255, 255, 255, .12); padding-bottom: .7rem; }
+.calc-res-et { color: #C9D3DE; }
+.calc-res strong { font-size: 1.35rem; color: var(--yeso); white-space: nowrap; }
+.calc-res--grande strong { font-family: var(--rotulo); font-size: clamp(2rem, 4vw, 2.8rem); color: var(--neon); }
+.calc-frase { font-size: 1.1rem; line-height: 1.5; color: var(--yeso); margin: .4rem 0 0; }
+.calc-nota { font-size: .88rem; color: #8FA3BA; margin: 0; }
+.calc-cta { justify-self: start; margin-top: .4rem; color: var(--neon); font-weight: 700; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.calc-cta:hover { color: var(--yeso); }
+.calc-mas { margin-top: 2rem; }
+.calc-mas a { color: var(--vinilo); font-weight: 700; }
+@media (max-width: 860px) { .calc-grid { grid-template-columns: 1fr; } }
