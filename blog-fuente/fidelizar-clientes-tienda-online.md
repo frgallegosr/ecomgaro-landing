@@ -5,6 +5,7 @@ metaTitle: Cómo Fidelizar Clientes en tu Tienda Online: Guía Práctica
 metaDescription: Cómo fidelizar clientes en tu tienda online para que vuelvan a comprar: experiencia poscompra, emails de recompra, programas de fidelidad y qué medir.
 fecha: 2026-12-18
 portadaAlt: Bolsa de la compra con un corazón rodeada de tres flechas circulares de colores en 3D, junto al titular Cómo conseguir que tus clientes vuelvan a comprar
+recurso: kit-de-recompra
 ---
 
 **Para fidelizar clientes en una tienda online tienes que cuidar lo que pasa después de la primera compra: una entrega que cumpla lo prometido, una comunicación poscompra útil, recordatorios de recompra en el momento adecuado y motivos para volver que no sean solo descuentos.** Un cliente que repite no necesita que vuelvas a pagar publicidad para conseguirlo, así que cada recompra mejora la rentabilidad de toda la tienda.

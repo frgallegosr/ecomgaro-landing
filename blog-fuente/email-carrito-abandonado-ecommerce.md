@@ -5,6 +5,7 @@ metaTitle: Emails de Carrito Abandonado: Recupera Ventas Online
 metaDescription: Aprende a crear una secuencia de emails de carrito abandonado que recupere ventas en tu tienda online: cuándo enviar, qué escribir y qué evitar.
 fecha: 2026-12-07
 portadaAlt: Ilustración 3D de tres emails encadenados que devuelven la atención a un carrito de compra
+recurso: kit-de-recompra
 ---
 
 Un cliente llega a tu tienda, elige un producto, lo añade al carrito... y se va. Le pasa a casi todas las tiendas online. La buena noticia es que esa persona ya mostró una intención de compra clara, y por eso una secuencia de emails de carrito abandonado es de las automatizaciones más rentables que puedes montar.

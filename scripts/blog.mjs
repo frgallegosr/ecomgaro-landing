@@ -27,6 +27,17 @@ const LISTADO = {
   entradilla: 'Guías prácticas de marketing, ventas, web y automatización para aprender a hacer crecer tu negocio.'
 };
 
+// Recursos descargables que un artículo puede anunciar al final con «recurso: <clave>».
+const RECURSOS = {
+  'kit-de-recompra': {
+    url: '/recursos/kit-de-recompra/',
+    imagen: '/recursos/kit-de-recompra/portada.jpg',
+    titulo: 'Kit de recompra gratis',
+    texto: '5 emails y 5 mensajes de WhatsApp listos para copiar para que tu cliente vuelva a comprar. Con ejemplos para joyería, relojes y salud y bienestar.',
+    boton: 'Quiero el kit'
+  }
+};
+
 const errores = [];
 const avisos = [];
 
@@ -112,6 +123,7 @@ function leerArticulo(archivo) {
   for (const c of ['fecha', 'actualizado']) {
     if (datos[c] && !fechaValida(datos[c])) { errores.push(`${ruta}: "${c}" debe ser una fecha AAAA-MM-DD`); return null; }
   }
+  if (datos.recurso && !RECURSOS[datos.recurso]) errores.push(`${ruta}: "recurso" desconocido: ${datos.recurso} (opciones: ${Object.keys(RECURSOS).join(', ')})`);
   if (datos.acento && !datos.titulo.includes(datos.acento)) errores.push(`${ruta}: "acento" no aparece en el título`);
   if (datos.metaTitle.length > 60) avisos.push(`${ruta}: metaTitle de ${datos.metaTitle.length} caracteres (objetivo: 60)`);
   if (datos.metaDescription.length > 160) avisos.push(`${ruta}: metaDescription de ${datos.metaDescription.length} caracteres (objetivo: 155)`);
@@ -221,6 +233,17 @@ function paginaArticulo(a) {
     : `<!-- Hueco de la portada: guarda la imagen como blog/img/${a.slug}.jpg y ejecuta node scripts/blog.mjs -->
       <div class="post-cover" aria-hidden="true"></div>`;
 
+  const r = a.recurso && RECURSOS[a.recurso];
+  const recurso = r ? `
+        <aside class="post-recurso" aria-label="Recurso gratuito">
+          <img src="${r.imagen}" alt="" width="120" height="170" loading="lazy" />
+          <div>
+            <p class="post-recurso-titulo">${esc(r.titulo)}</p>
+            <p>${esc(r.texto)}</p>
+            <a class="btn btn--neon" href="${r.url}?utm_source=blog&amp;utm_medium=articulo&amp;utm_campaign=${a.recurso}&amp;utm_content=${a.slug}" data-cta="blog_recurso">${esc(r.boton)}</a>
+          </div>
+        </aside>` : '';
+
   return pagina({
     origen: `blog-fuente/${a.slug}.md`,
     url: a.url,
@@ -268,7 +291,7 @@ function paginaArticulo(a) {
       ${portada}
         <div class="prose post-body">
 ${a.html}
-        </div>
+        </div>${recurso}
       </div>
     </div>
   </article>`
