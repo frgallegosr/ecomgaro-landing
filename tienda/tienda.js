@@ -74,4 +74,19 @@
       setTimeout(function () { if (mensaje) mensaje.focus({ preventScroll: true }); }, 450);
     });
   });
+
+  /* Puntos del escaparate: marcan qué trabajo se ve al deslizar */
+  (function () {
+    var vit = doc.querySelector('.escaparate .vitrina');
+    var pts = doc.querySelectorAll('.escaparate .puntos span');
+    var hint = doc.querySelector('.escaparate .desliza');
+    if (!vit || !pts.length) return;
+    var piezas = vit.children;
+    vit.addEventListener('scroll', function () {
+      var max = vit.scrollWidth - vit.clientWidth;
+      var i = max > 0 ? Math.round(vit.scrollLeft / max * (piezas.length - 1)) : 0;
+      for (var k = 0; k < pts.length; k++) pts[k].classList.toggle('on', k === i);
+      if (hint && vit.scrollLeft > 20) hint.style.opacity = '.45';
+    }, { passive: true });
+  })();
 })();

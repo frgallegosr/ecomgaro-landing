@@ -599,3 +599,16 @@
 .calc-mas { margin-top: 2rem; }
 .calc-mas a { color: var(--vinilo); font-weight: 700; }
 @media (max-width: 860px) { .calc-grid { grid-template-columns: 1fr; } }
+
+/* Aviso de que el escaparate se desliza (solo cuando es un carrusel en móvil) */
+.desliza, .puntos { display: none; }
+@media (max-width: 899px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  .js .escaparate .pieza { flex-basis: 78%; }
+  .js .escaparate .desliza { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: .5rem 0 0; font-family: var(--rotulo); font-weight: 800; text-transform: uppercase; letter-spacing: .1em; font-size: .95rem; color: var(--chapa); }
+  .js .escaparate .desliza-flecha { display: inline-block; font-size: 1.3rem; animation: desliza 1.4s ease-in-out infinite; }
+  .js .escaparate .puntos { display: flex; justify-content: center; gap: .5rem; margin-top: .5rem; }
+  .js .escaparate .puntos span { width: 9px; height: 9px; border-radius: 50%; background: rgba(19, 32, 47, .25); transition: background .2s, transform .2s; }
+  .js .escaparate .puntos span.on { background: var(--chapa); transform: scale(1.25); }
+}
+@keyframes desliza { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
+@media (prefers-reduced-motion: reduce) { .desliza-flecha { animation: none; } }
