@@ -612,3 +612,7 @@
 }
 @keyframes desliza { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
 @media (prefers-reduced-motion: reduce) { .desliza-flecha { animation: none; } }
+
+/* Escaparate: tres piezas del mismo tamaño y la tienda de joyería enseñada desde arriba (logo y menú) */
+.pieza-foto img.arriba { object-position: 50% 0; }
+@media (min-width: 900px) { .vitrina { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
