@@ -52,6 +52,16 @@
       "permanent": true
     },
     {
+      "source": "/:pagina(aviso-legal|politica-privacidad|politica-cookies)",
+      "destination": "/:pagina.html",
+      "permanent": true
+    },
+    {
+      "source": "/:pagina(aviso-legal|politica-privacidad|politica-cookies)/",
+      "destination": "/:pagina.html",
+      "permanent": true
+    },
+    {
       "source": "/agenda",
       "destination": "/salud-bienestar/?ir=agenda#agenda",
       "permanent": false
