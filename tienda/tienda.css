@@ -616,3 +616,5 @@
 /* Escaparate: tres piezas del mismo tamaño y la tienda de joyería enseñada desde arriba (logo y menú) */
 .pieza-foto img.arriba { object-position: 50% 0; }
 @media (min-width: 900px) { .vitrina { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Recursos: 9 piezas en 3 filas de 3 en escritorio */
+@media (min-width: 900px) { .biblioteca { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
