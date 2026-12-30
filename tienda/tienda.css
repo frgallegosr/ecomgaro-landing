@@ -73,6 +73,13 @@
 }
 .rotulo-nav .rotulo-cta:hover { background: var(--neon); color: var(--noche); text-decoration: none; }
 .rotulo-toggle { display: none; }
+/* Escritorio: enlaces en el centro exacto y «Hablemos» en el extremo derecho */
+@media (min-width: 700px) {
+  .rotulo { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); min-height: 66px; }
+  .rotulo-nombre { justify-self: start; white-space: nowrap; }
+  .rotulo-nav { grid-column: 2; }
+  .rotulo-nav .rotulo-cta { position: absolute; right: clamp(1.25rem, 3vw, 2.5rem); top: 50%; transform: translateY(-50%); }
+}
 @media (max-width: 640px) {
   .rotulo { flex-wrap: wrap; row-gap: .5rem; }
   .rotulo-nav { width: 100%; justify-content: space-between; }
