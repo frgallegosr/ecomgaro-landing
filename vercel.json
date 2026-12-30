@@ -32,12 +32,12 @@
       "permanent": true
     },
     {
-      "source": "/:pagina(servicios|trabajos|sobre-mi|contacto|salud-bienestar|blog)",
+      "source": "/:pagina(servicios|creativos|trabajos|sobre-mi|contacto|salud-bienestar|blog)",
       "destination": "/:pagina/",
       "permanent": true
     },
     {
-      "source": "/:pagina(servicios|trabajos|sobre-mi|contacto|salud-bienestar|blog)/index.html",
+      "source": "/:pagina(servicios|creativos|trabajos|sobre-mi|contacto|salud-bienestar|blog)/index.html",
       "destination": "/:pagina/",
       "permanent": true
     },
